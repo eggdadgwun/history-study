@@ -66,19 +66,30 @@ const story = (s, en) => '<section class="tale"><h3>📖 ' + esc(s[en]) + '</h3>
   return (head ? '<h4>' + esc(head) + '</h4>' : '') + '<p>' + esc(lines.join(' ')) + '</p>';
 }).join('') + '</section>';
 
+/* 풀어 쓴 설명 본문. 한 소단원 = '## 소제목|Heading' 줄 아래 한국어 한 문단, English 한 문단 */
+H.deeper = {};
+H.deep = (id, list) => { H.deeper[id] = list.map(text => text.trim().split(/\n(?=## )/).map(part => {
+  const [head, ko, en] = part.split('\n').filter(Boolean);
+  return [head.slice(3).split('|'), ko, en];
+})); };
+H.deepOf = (u, i) => (H.deeper[u.id] || [])[i] || [];
+const deep = (u, i, en) => H.deepOf(u, i).map(s => '<h3>' + esc(s[0][en]) + '</h3><p>' + esc(s[1 + en]) + '</p>').join('');
+
 /* 한 과(lesson)의 본문 */
 H.lesson = (u, i, en) => {
   const l = u.book.lessons[i];
   const scenes = H.scenesOf(u, i), queue = scenes.slice(1);
-  const body = l.blocks.map(b => {
+  const more = l.blocks.findIndex(b => b[0] === 'h' && b[1] === '더 알아보기'), cut = more < 0 ? l.blocks.length : more;
+  const render = list => list.map(b => {
     const html = BLOCK[b[0]](b, en);
     return b[0] === 'h' && queue.length ? H.artFigure(queue.shift(), en) + html : html;
   }).join('');
+  const body = render(l.blocks.slice(0, cut)) + deep(u, i, en) + render(l.blocks.slice(cut));
   return (scenes.length ? H.artFigure(scenes[0], en) : '') + body + queue.map(s => H.artFigure(s, en)).join('') +
     H.storiesOf(u, i).map(s => story(s, en)).join('') +
     '<h3>✅ ' + ['확인 문제', 'Check yourself'][en] + '</h3>' + l.check.map(c => '<details class="check"><summary>' + esc(c[en]) + '</summary><p>' + esc(c[2 + en]) + '</p></details>').join('');
 };
-H.lessonText = (u, i, en) => [u.book.lessons[i].title[en]].concat(u.book.lessons[i].blocks.filter(b => b[0] === 'p' || b[0] === 'h').map(b => b[1 + en]), H.storiesOf(u, i).map(s => s[en] + '. ' + s[2 + en].replace(/■ /g, ''))).join('. ');
+H.lessonText = (u, i, en) => [u.book.lessons[i].title[en]].concat(u.book.lessons[i].blocks.filter(b => b[0] === 'p' || b[0] === 'h').map(b => b[1 + en]), H.deepOf(u, i).map(s => s[0][en] + '. ' + s[1 + en]), H.storiesOf(u, i).map(s => s[en] + '. ' + s[2 + en].replace(/■ /g, ''))).join('. ');
 
 /* 핵심 정리 */
 H.summary = (u, en) => {
