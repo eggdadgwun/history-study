@@ -6,9 +6,9 @@ const html = readFileSync(new URL('index.html', root), 'utf8');
 for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) {
   const code = readFileSync(new URL(src, root), 'utf8');
   new Function(code); // 문법 검사
-  if (/js\/(core|g\d+)\.js/.test(src)) (0, eval)(code);
+  if (!/js\/(version|app|update)\.js/.test(src)) (0, eval)(code);
 }
-const { units, question } = globalThis.HS;
+const { units, question, paper, pics, picture } = globalThis.HS;
 assert.equal(units.length, 28);
 assert.deepEqual([...new Set(units.map(u => u.grade))].sort((a, b) => a - b), [7, 8, 10, 11, 12]);
 assert.equal(new Set(units.map(u => u.id)).size, units.length, '단원 id 중복');
@@ -19,7 +19,22 @@ for (const u of units) {
   for (const s of u.stories) assert.ok(s.length === 4 && s.every(filled), u.id + ' story');
   for (const r of u.timeline) assert.ok(r.length === 3 && r.every(filled), u.id + ' timeline');
   for (const k of u.key) assert.ok(k.length === 2 && k.every(filled), u.id + ' key');
-  assert.equal(u.quiz.length, 5, u.id);
+  assert.equal(u.quiz.length, 10, u.id);
+  assert.equal(u.text.tl.length, u.timeline.length, u.id + ' 연표 설명 수');
+  for (const s of u.text.sec) assert.ok(s.length === 4 && s.every(filled), u.id + ' sec');
+  for (const s of [...u.text.who, ...u.text.words]) assert.equal(s.split('|').length, 4, u.id + ' ' + s);
+  for (const s of u.text.tl) assert.equal(s.split('|').length, 2, u.id + ' ' + s);
+  assert.equal(u.written.length, 2, u.id);
+  for (const w of u.written) assert.ok(w.length === 6 && w.every(filled) && w[2].split(';').length === 3 && w[3].split(';').length === 3, u.id + ' written ' + w[0]);
+  assert.equal(pics[u.id].length, 3, u.id + ' pics');
+  for (let i = 0; i < 3; i++) assert.ok(!/undefined|NaN/.test(picture(u.id, i, 'x')), u.id + ' pic ' + i);
+  for (const s of u.stories) assert.ok(s[2].includes('■ ') && s[3].includes('■ '), u.id + ' 긴 이야기 빠짐: ' + s[0]);
+  for (const type of ['u', 'm', 'f']) for (const round of ['1', '2', '3', 'r7']) {
+    const p = paper(type, u.id, round);
+    assert.equal(new Set(p.mc.map(([x, i]) => x.id + i)).size, p.mc.length, '문제 중복 ' + type + u.id + round);
+    for (const o of p.ordering) assert.ok(o.items.length >= 3, o.unit.id + ' 순서 문제');
+    assert.ok(p.written.length > 0 && p.written.every(w => w[1]));
+  }
   u.quiz.forEach((r, i) => {
     assert.ok(r.length === 6 && r.every(filled), u.id + ' quiz ' + i);
     for (const lang of ['ko', 'en']) {
@@ -31,4 +46,4 @@ for (const u of units) {
     }
   });
 }
-console.log('OK: ' + units.length + ' units, ' + units.length * 3 + ' stories, ' + units.length * 5 + ' quiz questions');
+console.log('OK: ' + units.length + ' units, ' + units.length * 3 + ' stories, ' + units.length * 10 + ' quiz questions, ' + units.length * 2 + ' written');

@@ -48,6 +48,12 @@
     onGrade(home);
   }
 
+  /* '■ 소제목' 줄은 제목으로 */
+  const prose = text => text.split('\n\n').map(block => {
+    const m = block.match(/^■ (.*)(?:\n([\s\S]*))?$/);
+    return m ? '<h4>' + esc(m[1]) + '</h4>' + (m[2] ? '<p>' + esc(m[2]) + '</p>' : '') : '<p>' + esc(block) + '</p>';
+  }).join('');
+
   function unitPage(id, tab) {
     const u = unit(id);
     if (!u) return home();
@@ -58,7 +64,12 @@
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { location.hash = '#/unit/' + id + '/' + b.dataset.tab; });
     const body = document.getElementById('body');
     if (tab === 'key') {
-      body.innerHTML = '<div class="card"><h3>' + T('시간의 길', 'Timeline') + '</h3><ul class="timeline">' + u.timeline.map(r => '<li><b>' + esc(r[0]) + '</b> ' + esc(r[db.lang === 'en' ? 2 : 1]) + '</li>').join('') + '</ul></div><div class="card"><h3>' + T('이것만은 기억해요', 'Worth remembering') + '</h3><ul>' + u.key.map(k => '<li>' + esc(P(k)) + '</li>').join('') + '</ul></div>';
+      const x = u.text, en = db.lang === 'en' ? 1 : 0, cells = s => { const c = s.split('|'); return [c[en], c[2 + en]]; };
+      body.innerHTML = x.sec.map(s => '<div class="card sec"><h3>' + esc(s[en]) + '</h3><p>' + esc(s[2 + en]) + '</p></div>').join('') +
+        '<div class="card"><h3>' + T('연표: 무슨 일이, 왜 중요했나', 'Timeline: what happened and why it mattered') + '</h3><ul class="timeline">' + u.timeline.map((r, i) => '<li><b>' + esc(r[0]) + '</b> <strong>' + esc(r[1 + en]) + '</strong><span>' + esc(x.tl[i].split('|')[en]) + '</span></li>').join('') + '</ul></div>' +
+        '<div class="card"><h3>' + T('주요 인물', 'Key people') + '</h3><dl>' + x.who.map(s => { const c = s.split('|'); return '<dt>' + esc(c[en]) + '</dt><dd>' + esc(c[2 + en]) + '</dd>'; }).join('') + '</dl></div>' +
+        '<div class="card"><h3>' + T('꼭 알아야 할 용어', 'Key terms') + '</h3><dl>' + x.words.map(s => { const [n, d] = cells(s); return '<dt>' + esc(n) + (en ? '' : ' <small>' + esc(s.split('|')[1]) + '</small>') + '</dt><dd>' + esc(d) + '</dd>'; }).join('') + '</dl></div>' +
+        '<div class="card"><h3>' + T('한눈에 정리', 'In short') + '</h3><ul>' + u.key.map(k => '<li>' + esc(P(k)) + '</li>').join('') + '</ul></div>';
     } else if (tab === 'quiz') {
       play(body, u.quiz.map((_, i) => HS.question(u, i, db.lang)), score => { me().best[u.id] = Math.max(me().best[u.id] || 0, score); }, () => unitPage(id, tab));
     } else if (tab === 'think') {
@@ -69,7 +80,7 @@
     } else {
       const read = me().read[u.id] || [];
       body.innerHTML = u.stories.map((s, i) => '<details class="card story"><summary><span class="num">' + (i + 1) + '</span>' + esc(s[db.lang === 'en' ? 1 : 0]) + (read.includes(i) ? ' ✅' : '') + '</summary>' +
-        s[db.lang === 'en' ? 3 : 2].split('\n\n').map(p => '<p>' + esc(p) + '</p>').join('') +
+        HS.picture(u.id, i, esc(s[db.lang === 'en' ? 1 : 0])) + prose(s[db.lang === 'en' ? 3 : 2]) +
         '<button data-say="' + i + '">🔊 ' + T('읽어 주기', 'Read aloud') + '</button> <button data-done="' + i + '" class="primary">' + T('다 읽었어요 +10', 'I read it +10') + '</button></details>').join('');
       body.querySelectorAll('[data-done]').forEach(b => b.onclick = () => {
         const i = Number(b.dataset.done), r = me().read[u.id] || (me().read[u.id] = []);
@@ -81,7 +92,7 @@
       body.querySelectorAll('[data-say]').forEach(b => b.onclick = () => {
         if (!window.speechSynthesis) return alert(T('이 브라우저는 읽어 주기를 지원하지 않아요.', 'Read aloud is not supported in this browser.'));
         if (window.speechSynthesis.speaking) return hush();
-        const s = u.stories[Number(b.dataset.say)], v = new SpeechSynthesisUtterance(P([s[0] + '. ' + s[2], s[1] + '. ' + s[3]]));
+        const s = u.stories[Number(b.dataset.say)], v = new SpeechSynthesisUtterance(P([s[0] + '. ' + s[2], s[1] + '. ' + s[3]]).replace(/■ /g, ''));
         v.lang = db.lang === 'en' ? 'en-CA' : 'ko-KR';
         window.speechSynthesis.speak(v);
       });
@@ -114,15 +125,83 @@
     show();
   }
 
-  function exam() {
-    const g = db.grade, mine = me().exams.filter(e => e.grade === g).slice(-5).reverse();
-    app.innerHTML = '<h2>📝 ' + T('학년 종합 시험', 'Grade test') + '</h2>' + gradeTabs() + '<div class="card"><p>' + T('이 학년의 모든 단원에서 20문제가 섞여 나와요.', '20 mixed questions from every unit in this grade.') + '</p><button class="primary wide" id="start">' + T('시험 시작', 'Start') + '</button></div>' +
-      (mine.length ? '<div class="card"><h3>' + T('최근 점수', 'Recent scores') + '</h3>' + mine.map(e => '<p>' + esc(e.date) + ' · <b>' + e.score + T('점', '%') + '</b></p>').join('') + '</div>' : '');
-    onGrade(exam);
-    document.getElementById('start').onclick = () => {
-      const all = HS.units.filter(u => u.grade === g).flatMap(u => u.quiz.map((_, i) => [u, i]));
-      app.innerHTML = '<h2>📝 ' + T(g + '학년 종합 시험', 'Grade ' + g + ' test') + '</h2><div id="body"></div>';
-      play(document.getElementById('body'), HS.shuffle(all).slice(0, 20).map(([u, i]) => HS.question(u, i, db.lang)), score => me().exams.push({ grade: g, score, date: today() }), exam);
+  const KIND = { u: ['단원평가', 'Unit test'], m: ['중간고사', 'Midterm'], f: ['기말고사', 'Final exam'] };
+  const roundName = r => r[0] === 'r' ? T('랜덤', 'Random') : T(r + '회', 'Form ' + r);
+  const rounds = (type, id) => '<div class="tabs">' + ['1', '2', '3', 'r'].map(r => '<button data-go="' + type + '/' + id + '/' + r + '">' + (r === 'r' ? '🎲 ' : '') + roundName(r) + '</button>').join('') + '</div>';
+  let sheet = null;
+
+  function examList() {
+    const list = HS.units.filter(u => u.grade === db.grade), mine = me().exams.filter(e => e.grade === db.grade).slice(-8).reverse();
+    const courses = [...new Set(list.map(u => u.course[0]))].map(c => list.filter(u => u.course[0] === c));
+    app.innerHTML = '<h2>📝 ' + T('시험', 'Tests') + '</h2>' + gradeTabs() +
+      '<p class="muted small">' + (db.grade >= 10 ? T('온타리오 고등학교 성적은 보통 학기 중 평가 70% + 마지막 평가 30% 로 정해져요. 아래는 준비용 연습 시험이에요.', 'Ontario high school marks are usually 70% term work and 30% final evaluation. These are practice papers.') : T('7·8학년은 공식 중간·기말고사가 없어요. 아래는 실력을 확인하는 연습 시험이에요.', 'Grades 7 and 8 have no official midterms or finals. These are practice papers.')) + ' ' + T('학교의 실제 시험과는 다를 수 있어요.', 'Your school’s tests may differ.') + '</p>' +
+      courses.map(us => '<h3 class="ribbon">' + esc(P(us[0].course)) + '</h3><div class="card"><h3>📘 ' + T('중간고사', 'Midterm') + ' <small class="muted">' + T('앞 두 단원', 'first two units') + '</small></h3>' + rounds('m', us[0].id) + '<h3>📕 ' + T('기말고사', 'Final exam') + ' <small class="muted">' + T('전 범위', 'all units') + '</small></h3>' + rounds('f', us[0].id) + '</div>' +
+        '<div class="card"><h3>📗 ' + T('단원평가', 'Unit tests') + '</h3>' + us.map(u => '<p><b>' + u.icon + ' ' + esc(P(u.title)) + '</b></p>' + rounds('u', u.id)).join('') + '</div>').join('') +
+      (mine.length ? '<div class="card"><h3>' + T('최근 점수', 'Recent scores') + '</h3>' + mine.map(examLine).join('') + '</div>' : '');
+    onGrade(examList);
+    app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+      let [type, id, r] = b.dataset.go.split('/');
+      if (r === 'r') r = 'r' + Math.floor(Math.random() * 1e6);
+      sheet = null;
+      location.hash = '#/exam/' + type + '/' + id + '/' + r;
+    });
+  }
+  const examLine = e => '<p>' + esc(e.date) + (e.name ? ' · ' + esc(P(e.name)) : '') + ' · <b>' + e.score + '%</b> (' + T('수준 ', 'Level ') + HS.level(e.score) + ')</p>';
+
+  function exam(type, id, round) {
+    const paper = type && HS.paper(type, id, round || '1');
+    if (!paper) return examList();
+    const first = paper.units[0], en = db.lang === 'en' ? 1 : 0, key = [type, id, round].join('/');
+    db.grade = first.grade;
+    if (!sheet || sheet.key !== key || sheet.user !== db.cur) sheet = { key, user: db.cur, mc: {}, ord: {}, wr: {}, ck: {}, done: false, rec: null, warned: false };
+    const qs = paper.mc.map(([u, i, rnd]) => HS.question(u, i, db.lang, rnd));
+    const title = [0, 1].map(l => first.course[l] + ' · ' + (type === 'u' ? first.title[l] + ' ' : '') + KIND[type][l] + ' (' + (round[0] === 'r' ? ['랜덤', 'Random'][l] : [round + '회', 'Form ' + round][l]) + ')');
+    const full = [qs.length * 2, paper.ordering.reduce((a, o) => a + o.items.length, 0), paper.written.length * 6];
+    const mark = n => '<span class="mk">[' + n + T('점', ' marks') + ']</span>';
+    app.innerHTML = '<a class="back" href="#/exam">← ' + T('시험 목록', 'All tests') + '</a><div class="actions"><button id="print">🖨️ ' + T('인쇄하기', 'Print') + '</button></div><div class="paper' + (sheet.done ? ' marked' : '') + '" lang="' + db.lang + '">' +
+      '<div class="xh"><div><h2>' + esc(title[en]) + '</h2><p>' + T('총점 ', 'Total: ') + (full[0] + full[1] + full[2]) + T('점', ' marks') + '</p></div><p class="nm">' + T('이름', 'Name') + ' <u>&emsp;&emsp;&emsp;&emsp;</u></p></div><div id="result"></div>' +
+      '<div class="part">A. ' + T('객관식', 'Multiple choice') + ' ' + mark(full[0]) + '</div><p class="dir">' + T('알맞은 답 하나를 고르세요.', 'Choose one answer.') + '</p>' +
+      qs.map((q, n) => '<div class="pq"><p class="stem">' + (n + 1) + '. ' + esc(q.q) + '</p><div class="opts">' + q.choices.map((c, i) => '<button data-q="' + n + '" data-i="' + i + '" class="' + (sheet.mc[n] === i ? 'sel ' : '') + (sheet.done && i === q.answer ? 'right' : sheet.done && sheet.mc[n] === i ? 'miss' : '') + '"><em>' + 'ABCD'[i] + '</em><span>' + esc(c) + '</span></button>').join('') + '</div>' + (sheet.done ? '<div class="ans">' + (sheet.mc[n] === q.answer ? '⭕ ' : '❌ ') + esc(q.why) + '</div>' : '') + '</div>').join('') +
+      '<div class="part">B. ' + T('일어난 순서', 'Chronology') + ' ' + mark(full[1]) + '</div><p class="dir">' + T('먼저 일어난 일부터 1, 2, 3, 4를 고르세요.', 'Number the events from earliest (1) to latest.') + '</p>' +
+      paper.ordering.map((o, n) => '<div class="pq ord"><p class="stem">' + (qs.length + n + 1) + '. ' + esc(P(o.unit.title)) + '</p>' + o.items.map((t, k) => '<label><select data-o="' + n + '-' + k + '"><option value="">–</option>' + o.items.map((_, v) => '<option' + (sheet.ord[n + '-' + k] === String(v + 1) ? ' selected' : '') + '>' + (v + 1) + '</option>').join('') + '</select> <span>' + esc(o.unit.timeline[t][1 + en]) + '</span></label>' + (sheet.done ? '<div class="ans">' + (Number(sheet.ord[n + '-' + k]) === o.sorted.indexOf(t) + 1 ? '⭕ ' : '❌ ') + (o.sorted.indexOf(t) + 1) + ' (' + esc(o.unit.timeline[t][0]) + ')</div>' : '')).join('') + '</div>').join('') +
+      '<div class="part">C. ' + T('서술형', 'Written answers') + ' ' + mark(full[2]) + '</div><p class="dir">' + T('근거를 들어 문장으로 쓰세요. 채점 뒤에 기준을 보고 스스로 점수를 매겨요.', 'Answer in sentences with evidence. After submitting, score yourself with the checklist.') + '</p>' +
+      paper.written.map(([u, w], n) => '<div class="pq"><p class="stem">' + (qs.length + paper.ordering.length + n + 1) + '. ' + esc(w[en]) + ' ' + mark(6) + '</p><textarea data-w="' + n + '" rows="6" aria-label="' + T('답', 'Answer') + '">' + esc(sheet.wr[n] || '') + '</textarea>' +
+        (sheet.done ? '<div class="ans"><b>' + T('내 답에 들어 있으면 표시하세요 (각 2점)', 'Tick what your answer includes (2 marks each)') + '</b>' + w[2 + en].split(';').map((pt, k) => '<label class="pt"><input type="checkbox" data-c="' + n + '-' + k + '"' + (sheet.ck[n + '-' + k] ? ' checked' : '') + '><span>' + esc(pt) + '</span></label>').join('') + '<small>' + T('모범 답안', 'Sample answer') + '</small>' + esc(w[4 + en]) + '</div>' : '') + '</div>').join('') +
+      '<p class="end">— ' + T('끝', 'End') + ' —</p></div><div class="actions">' + (sheet.done ? '<button id="redo">' + T('다시 풀기', 'Start again') + '</button>' : '<p id="warn" class="muted" aria-live="polite"></p><button class="primary wide" id="submit">' + T('제출하고 채점하기', 'Submit and mark') + '</button>') + '</div>';
+
+    const score = () => {
+      const a = qs.reduce((s, q, n) => s + (sheet.mc[n] === q.answer ? 2 : 0), 0);
+      const b = paper.ordering.reduce((s, o, n) => s + o.items.filter((t, k) => Number(sheet.ord[n + '-' + k]) === o.sorted.indexOf(t) + 1).length, 0);
+      const c = Object.values(sheet.ck).filter(Boolean).length * 2;
+      return { got: [a, b, c], pct: Math.round((a + b + c) / (full[0] + full[1] + full[2]) * 100) };
+    };
+    const result = () => {
+      if (!sheet.done) return;
+      const s = score(), lv = HS.level(s.pct);
+      sheet.rec.score = s.pct; save();
+      document.getElementById('result').innerHTML = '<table class="lvt"><tr><th>' + T('영역', 'Category') + '</th><th>' + T('점수', 'Marks') + '</th></tr>' + [T('지식·이해 (객관식)', 'Knowledge (multiple choice)'), T('시간 순서', 'Chronology'), T('사고·표현 (서술형, 스스로 채점)', 'Thinking and communication (self-marked)')].map((nm, i) => '<tr><td>' + nm + '</td><td>' + s.got[i] + ' / ' + full[i] + '</td></tr>').join('') + '<tr><td><b>' + T('합계', 'Total') + '</b></td><td><b>' + s.pct + '% · ' + T('수준 ', 'Level ') + lv + '</b></td></tr></table><p class="muted small">' + T('온타리오 기준: 80~100 수준 4, 70~79 수준 3(기준 도달), 60~69 수준 2, 50~59 수준 1, 50 미만 R. 서술형을 아래에서 채점하면 합계가 바뀌어요.', 'Ontario levels: 80-100 L4, 70-79 L3 (provincial standard), 60-69 L2, 50-59 L1, below 50 R. The total updates as you mark the written answers.') + '</p>';
+    };
+    result();
+    app.querySelector('#print').onclick = () => window.print();
+    app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
+      if (sheet.done) return;
+      sheet.mc[b.dataset.q] = Number(b.dataset.i);
+      b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+    });
+    app.querySelectorAll('[data-o]').forEach(el => { el.disabled = sheet.done; el.onchange = () => { sheet.ord[el.dataset.o] = el.value; }; });
+    app.querySelectorAll('[data-w]').forEach(el => el.oninput = () => { sheet.wr[el.dataset.w] = el.value; });
+    app.querySelectorAll('[data-c]').forEach(el => el.onchange = () => { sheet.ck[el.dataset.c] = el.checked; result(); });
+    if (sheet.done) app.querySelector('#redo').onclick = () => { sheet = null; exam(type, id, round); window.scrollTo(0, 0); };
+    else app.querySelector('#submit').onclick = () => {
+      const blank = qs.filter((_, n) => sheet.mc[n] === undefined).length;
+      if (blank && !sheet.warned) { sheet.warned = true; app.querySelector('#warn').textContent = T('아직 안 푼 객관식이 ' + blank + '개 있어요. 그래도 내려면 한 번 더 누르세요.', blank + ' multiple choice questions are blank. Press again to submit anyway.'); return; }
+      qs.forEach((q, n) => { const k = q.unit + ':' + q.i; if (sheet.mc[n] === q.answer) delete me().wrong[k]; else me().wrong[k] = true; });
+      sheet.done = true;
+      sheet.rec = { grade: first.grade, name: title, score: 0, date: today() };
+      me().exams.push(sheet.rec);
+      gain(Math.round(score().pct / 2));
+      exam(type, id, round);
+      window.scrollTo(0, 0);
     };
   }
 
@@ -138,6 +217,7 @@
     const read = Object.values(me().read).reduce((a, r) => a + r.length, 0), total = HS.units.reduce((a, u) => a + u.stories.length, 0);
     app.innerHTML = '<h2>🏆 ' + T('내 기록', 'My log') + '</h2>' + hero(T('이야기 ', 'Stories read: ') + read + ' / ' + total) +
       GRADES.map(g => '<div class="card"><h3>' + T(g + '학년', 'Grade ' + g) + '</h3>' + HS.units.filter(u => u.grade === g).map(u => '<p><a href="#/unit/' + u.id + '">' + u.icon + ' ' + esc(P(u.title)) + '</a> <span class="stars">' + stars(u) + '</span><span class="bar"><i style="width:' + progress(u) + '%"></i></span></p>').join('') + '</div>').join('') +
+      (me().exams.length ? '<div class="card"><h3>📝 ' + T('시험 기록', 'Test history') + '</h3>' + me().exams.slice(-20).reverse().map(examLine).join('') + '</div>' : '') +
       '<button class="wide" id="reset">' + T('이 학생 기록 지우기', 'Erase this student’s records') + '</button>';
     document.getElementById('reset').onclick = () => { if (confirm(T('정말 지울까요? 되돌릴 수 없어요.', 'Erase? This cannot be undone.'))) { db.users[db.cur] = fresh(); save(); route(); } };
   }
@@ -145,9 +225,10 @@
   function route() {
     hush();
     header();
-    const [, page, id, tab] = location.hash.split('/');
+    const [, page, id, tab, round] = location.hash.split('/');
     if (page === 'unit') unitPage(id, tab || 'story');
-    else ({ exam, wrong, log }[page] || home)();
+    else if (page === 'exam') exam(id, tab, round);
+    else ({ wrong, log }[page] || home)();
   }
   window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
   route();
