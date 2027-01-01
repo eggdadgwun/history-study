@@ -50,6 +50,22 @@ H.auto = (id, d) => {
 H.scenesOf = (u, i) => ((globalThis.SCENES[u.id] || [])[i] || []).map((s, n) => ({ key: u.id + '-' + (i + 1) + '-' + (n + 1), ko: s[0], en: s[1] }));
 H.artFigure = (s, en) => '<figure><img src="img/art/' + s.key + '.svg" class="art" width="1200" height="800" loading="lazy" alt="' + esc(en ? s.en : s.ko) + '"><figcaption>' + esc(en ? s.en : s.ko) + '<small>🎨 ' + (en ? 'Imagined illustration, not a historical source' : '상상해 그린 그림 (당시 자료가 아니에요)') + '</small></figcaption></figure>';
 
+/* 긴 이야기 3편을 내용이 맞는 소단원에 넣습니다. 숫자는 이야기 1·2·3이 들어갈 소단원 번호 */
+H.storyAt = {
+  g7u1: '342', g7u2: '123', g7u3: '324', g7u4: '321',
+  g8u1: '214', g8u2: '213', g8u3: '123', g8u4: '231',
+  g10u1: '113', g10u2: '132', g10u3: '123', g10u4: '113',
+  g11a1: '224', g11a2: '213', g11a3: '133', g11a4: '122',
+  g11w1: '224', g11w2: '132', g11w3: '123', g11w4: '233',
+  g12w1: '213', g12w2: '123', g12w3: '112', g12w4: '133',
+  g12c1: '122', g12c2: '232', g12c3: '342', g12c4: '124'
+};
+H.storiesOf = (u, i) => (u.stories || []).filter((s, n) => s[2] && Number((H.storyAt[u.id] || '')[n]) === i + 1);
+const story = (s, en) => '<section class="tale"><h3>📖 ' + esc(s[en]) + '</h3>' + s[2 + en].split('\n\n').map(part => {
+  const lines = part.split('\n'), head = lines[0].startsWith('■ ') ? lines.shift().slice(2) : '';
+  return (head ? '<h4>' + esc(head) + '</h4>' : '') + '<p>' + esc(lines.join(' ')) + '</p>';
+}).join('') + '</section>';
+
 /* 한 과(lesson)의 본문 */
 H.lesson = (u, i, en) => {
   const l = u.book.lessons[i];
@@ -59,9 +75,10 @@ H.lesson = (u, i, en) => {
     return b[0] === 'h' && queue.length ? H.artFigure(queue.shift(), en) + html : html;
   }).join('');
   return (scenes.length ? H.artFigure(scenes[0], en) : '') + body + queue.map(s => H.artFigure(s, en)).join('') +
+    H.storiesOf(u, i).map(s => story(s, en)).join('') +
     '<h3>✅ ' + ['확인 문제', 'Check yourself'][en] + '</h3>' + l.check.map(c => '<details class="check"><summary>' + esc(c[en]) + '</summary><p>' + esc(c[2 + en]) + '</p></details>').join('');
 };
-H.lessonText = (u, i, en) => [u.book.lessons[i].title[en]].concat(u.book.lessons[i].blocks.filter(b => b[0] === 'p' || b[0] === 'h').map(b => b[1 + en])).join('. ');
+H.lessonText = (u, i, en) => [u.book.lessons[i].title[en]].concat(u.book.lessons[i].blocks.filter(b => b[0] === 'p' || b[0] === 'h').map(b => b[1 + en]), H.storiesOf(u, i).map(s => s[en] + '. ' + s[2 + en].replace(/■ /g, ''))).join('. ');
 
 /* 핵심 정리 */
 H.summary = (u, en) => {
