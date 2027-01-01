@@ -35,3 +35,9 @@ node tests/test.mjs
 
 ---
 **English:** Static bilingual history study app following the periods of the Ontario curriculum (Grades 7, 8, 10, 11, 12). Not an official board or ministry resource.
+
+## AI 그림
+장면 설명은 `js/scenes.js`, 생성 스크립트는 `scripts/generate-images.mjs` 입니다.
+저장소 **Settings > Secrets and variables > Actions** 에 `CF_ACCOUNT_ID`, `CF_API_TOKEN`(Cloudflare Workers AI 권한)을 등록한 뒤,
+**Actions > AI pictures > Run workflow** 를 누르면 `img/ai/` 에 그림이 만들어지고 사이트에 반영됩니다.
+AI 그림은 역사 고증이 틀릴 수 있어 화면에 'AI 생성 그림'으로 표시합니다.

@@ -3,6 +3,8 @@
 'use strict';
 H.book('g7u1', {
 cover: 'canoe',
+coverCap: ['카누를 타고 교역로를 오가던 사람들 (프랜시스 앤 홉킨스, 1869)', 'Canoes on the trade routes (Frances Anne Hopkins, 1869)'],
+compareTitle: ['비교: 프랑스 식민지와 영국 식민지', 'Compare the colonies'],
 question: ['프랑스 사람들과 원주민은 세인트로렌스강 유역에서 어떻게 함께, 또 다르게 살았을까?', 'How did the French and Indigenous peoples live together, and differently, along the St. Lawrence?'],
 goals: [
 ['누벨프랑스가 세워진 이유와 다스린 방법을 설명할 수 있다.', 'Explain why New France was founded and how it was governed.'],

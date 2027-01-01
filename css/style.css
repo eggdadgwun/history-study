@@ -208,3 +208,4 @@ p.big{font-size:1.12em;font-weight:800}
 .tline{list-style:none;padding:0;margin:0}.tline li{display:flex;gap:12px;border-left:4px solid #5b6cf5;padding:4px 0 14px 12px}.tline li>b{flex:none;width:56px;color:#5b6cf5}.tline span{display:block;color:var(--muted);line-height:1.6}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.cards div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.cards span{display:block;line-height:1.6}
 @media(max-width:560px){.pairf{grid-template-columns:1fr}.pairf img{height:auto}}
+.book figure img.ai{aspect-ratio:3/2;object-fit:cover;max-height:none}

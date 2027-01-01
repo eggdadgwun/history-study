@@ -84,9 +84,6 @@ H.scene = spec => {
 H.picture = (id, i, label) => H.pics[id] ? '<svg class="scene" viewBox="0 0 400 220" role="img" aria-label="' + label + '">' + H.scene(H.pics[id][i]) + '</svg>' : '';
 
 H.pics = {
-  g7u2: ['eve cliff:270:175:1.4 fort:270:52:.6 redcoat:50:200 redcoat:90:195 redcoat:130:200', 'sea ship:290:170 boat:150:200 house:45:150:.8 =🔥:45:80 =😢:190:130', 'day fort:310:170 man:80:195 elder:130:198 =🥍:160:130 =⚪:245:90 redcoat:250:195'],
-  g7u3: ['night pine:50:180:1.2 pine:350:185:1.4 woman:180:200:1.2 =🐍:260:205 tent:300:170:.7', 'eve pine:40:175 elder:150:195:1.2 redcoat:240:195:1.2 =⭐:150:70', 'day boat:200:205:1.3 man:60:170 man2:340:170 =⛏️:90:110 =🦟:290:90 tree:380:165'],
-  g7u4: ['night house:120:180:1.6 gent:230:200 man:280:200 man2:320:198 =🔥:370:180', 'night pine:40:185 pine:370:185 woman:150:198 man:200:198 girl:240:198 =⭐:200:40', 'sea ship:280:165 =🥔:60:205 house:60:145:.7 woman:150:205 kid:190:205'],
   g8u1: ['sea steamer:260:170:1.2 boat:110:200 =🎪:60:130 =🍾:250:75', 'day man:130:195 man2:180:195 soldier:310:195 soldier:350:198 =❗:180:90 banner:60:180', 'day parl:200:175 crowd:110:205 =🎆:60:60 =🎆:340:80 flag:330:195'],
   g8u2: ['day house:330:170 man:150:195:1.2 man2:260:195 =📏:205:195 =🦬:60:185', 'day mtn:110:170:1.2 train:260:200 man:60:205 =⚒️:350:130', 'snow house:90:170:1.2 kid:230:195 girl:270:195 =🧡:250:90 tree:350:170'],
   g8u3: ['day house:90:170 man:200:195 woman:240:195 kid:270:198 paper:340:160:1.4 =🌾:360:205 =🌾:30:205', 'snow mtn:230:180:1.5 man:90:205:.7 man2:130:190:.6 man:170:172:.5 =💰:340:195', 'sea steamer:250:175:1.4 man:50:150 soldier:90:150 =⚓:350:205'],

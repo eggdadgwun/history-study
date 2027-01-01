@@ -32,6 +32,11 @@ for (const u of units) {
       assert.ok(!/undefined|NaN/.test(summary(u, en)), u.id + ' 핵심');
     }
     assert.ok(images[u.book.cover], u.id + ' 표지');
+    for (const blocks of u.book.lessons.map(l => l.blocks)) for (const b of blocks) {
+      for (const key of b[0] === 'img' ? [b[1]] : b[0] === 'pair' ? b.slice(1).map(x => x[0]) : []) assert.ok(images[key], u.id + ' 그림 ' + key);
+    }
+    assert.equal(globalThis.SCENES[u.id].length, u.book.lessons.length, u.id + ' 장면');
+    for (const s of globalThis.SCENES[u.id].flat()) assert.ok(s.length === 3 && s.every(filled), u.id + ' 장면 설명');
   } else {
     assert.equal(pics[u.id].length, 3, u.id + ' pics');
     for (let i = 0; i < 3; i++) assert.ok(!/undefined|NaN/.test(picture(u.id, i, 'x')), u.id + ' pic ' + i);
