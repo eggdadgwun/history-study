@@ -8,7 +8,7 @@ for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) {
   new Function(code); // 문법 검사
   if (!/js\/(version|app|update)\.js/.test(src)) (0, eval)(code);
 }
-const { units, question, paper, pics, picture } = globalThis.HS;
+const { units, question, paper, pics, picture, images, lesson, summary } = globalThis.HS;
 assert.equal(units.length, 28);
 assert.deepEqual([...new Set(units.map(u => u.grade))].sort((a, b) => a - b), [7, 8, 10, 11, 12]);
 assert.equal(new Set(units.map(u => u.id)).size, units.length, '단원 id 중복');
@@ -26,8 +26,16 @@ for (const u of units) {
   for (const s of u.text.tl) assert.equal(s.split('|').length, 2, u.id + ' ' + s);
   assert.equal(u.written.length, 2, u.id);
   for (const w of u.written) assert.ok(w.length === 6 && w.every(filled) && w[2].split(';').length === 3 && w[3].split(';').length === 3, u.id + ' written ' + w[0]);
-  assert.equal(pics[u.id].length, 3, u.id + ' pics');
-  for (let i = 0; i < 3; i++) assert.ok(!/undefined|NaN/.test(picture(u.id, i, 'x')), u.id + ' pic ' + i);
+  if (u.book) {
+    for (const en of [0, 1]) {
+      u.book.lessons.forEach((_, i) => assert.ok(!/undefined|NaN/.test(lesson(u, i, en)), u.id + ' 본문 ' + i));
+      assert.ok(!/undefined|NaN/.test(summary(u, en)), u.id + ' 핵심');
+    }
+    assert.ok(images[u.book.cover], u.id + ' 표지');
+  } else {
+    assert.equal(pics[u.id].length, 3, u.id + ' pics');
+    for (let i = 0; i < 3; i++) assert.ok(!/undefined|NaN/.test(picture(u.id, i, 'x')), u.id + ' pic ' + i);
+  }
   for (const s of u.stories) assert.ok(s[2].includes('■ ') && s[3].includes('■ '), u.id + ' 긴 이야기 빠짐: ' + s[0]);
   for (const type of ['u', 'm', 'f']) for (const round of ['1', '2', '3', 'r7']) {
     const p = paper(type, u.id, round);
@@ -46,4 +54,5 @@ for (const u of units) {
     }
   });
 }
+for (const [k, m] of Object.entries(images)) assert.ok(/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(m.src) && !m.src.includes('utm_') && m.by && m.lic && m.page, '그림 출처 ' + k);
 console.log('OK: ' + units.length + ' units, ' + units.length * 3 + ' stories, ' + units.length * 10 + ' quiz questions, ' + units.length * 2 + ' written');

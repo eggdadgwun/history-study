@@ -84,7 +84,6 @@ H.scene = spec => {
 H.picture = (id, i, label) => H.pics[id] ? '<svg class="scene" viewBox="0 0 400 220" role="img" aria-label="' + label + '">' + H.scene(H.pics[id][i]) + '</svg>' : '';
 
 H.pics = {
-  g7u1: ['day pine:40:170 pine:370:168 canoe:200:195:1.4 =🦫:320:205', 'day ship:300:180 woman:90:195 woman:140:198 man:205:195 house:40:170', 'eve fort:210:180:1.2 girl:105:195:1.3 =💨:275:95 pine:370:180'],
   g7u2: ['eve cliff:270:175:1.4 fort:270:52:.6 redcoat:50:200 redcoat:90:195 redcoat:130:200', 'sea ship:290:170 boat:150:200 house:45:150:.8 =🔥:45:80 =😢:190:130', 'day fort:310:170 man:80:195 elder:130:198 =🥍:160:130 =⚪:245:90 redcoat:250:195'],
   g7u3: ['night pine:50:180:1.2 pine:350:185:1.4 woman:180:200:1.2 =🐍:260:205 tent:300:170:.7', 'eve pine:40:175 elder:150:195:1.2 redcoat:240:195:1.2 =⭐:150:70', 'day boat:200:205:1.3 man:60:170 man2:340:170 =⛏️:90:110 =🦟:290:90 tree:380:165'],
   g7u4: ['night house:120:180:1.6 gent:230:200 man:280:200 man2:320:198 =🔥:370:180', 'night pine:40:185 pine:370:185 woman:150:198 man:200:198 girl:240:198 =⭐:200:40', 'sea ship:280:165 =🥔:60:205 house:60:145:.7 woman:150:205 kid:190:205'],

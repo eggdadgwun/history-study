@@ -16,7 +16,9 @@
   const today = () => new Date().toDateString();
   const gain = n => { me().xp += n; me().days[today()] = true; };
   const stars = u => { const b = me().best[u.id] || 0; return [60, 80, 100].map(v => '<b class="' + (b >= v ? 'on' : '') + '">★</b>').join(''); };
-  const progress = u => { const r = (me().read[u.id] || []).length / u.stories.length; return Math.round(r * 50 + ((me().best[u.id] || 0) / 100) * 50); };
+  const parts = u => u.book ? u.book.lessons.length : u.stories.length;
+  const done = u => me().read[(u.book ? 'b:' : '') + u.id] || [];
+  const progress = u => { const r = done(u).length / parts(u); return Math.round(r * 50 + ((me().best[u.id] || 0) / 100) * 50); };
   const hush = () => { if (window.speechSynthesis) window.speechSynthesis.cancel(); };
   const hero = msg => '<section class="hero"><img class="pal" src="img/logo.svg" alt=""><div><div class="bubble">' + msg + '</div><div class="chips"><span>⭐ Lv.' + (Math.floor(me().xp / 200) + 1) + '</span><span>✨ ' + me().xp + ' XP</span><span>📅 ' + Object.keys(me().days).length + T('일 공부', ' study days') + '</span></div></div></section>';
   const gradeTabs = () => '<div class="tabs">' + GRADES.map(g => '<button data-grade="' + g + '" class="' + (g === db.grade ? 'on' : '') + '">' + T(g + '학년', 'Grade ' + g) + '</button>').join('') + '</div>';
@@ -54,16 +56,20 @@
     return m ? '<h4>' + esc(m[1]) + '</h4>' + (m[2] ? '<p>' + esc(m[2]) + '</p>' : '') : '<p>' + esc(block) + '</p>';
   }).join('');
 
-  function unitPage(id, tab) {
+  function unitPage(id, tab, sub) {
     const u = unit(id);
     if (!u) return home();
     db.grade = u.grade;
-    const tabs = [['story', T('📖 이야기', '📖 Stories')], ['key', T('🗺️ 핵심', '🗺️ Key ideas')], ['quiz', T('✏️ 퀴즈', '✏️ Quiz')], ['think', T('💭 생각', '💭 Think')]];
+    const tabs = [['story', u.book ? T('📖 본문', '📖 Lessons') : T('📖 이야기', '📖 Stories')], ['key', T('🗺️ 핵심', '🗺️ Key ideas')], ['quiz', T('✏️ 퀴즈', '✏️ Quiz')], ['think', T('💭 생각', '💭 Think')]];
     app.innerHTML = '<a class="back" href="#/">← ' + T('단원 목록', 'All units') + '</a><div class="unithead"><span class="emoji big">' + u.icon + '</span><div><h2>' + esc(P(u.title)) + '</h2><span class="ca">' + esc(P(u.course)) + ' · ' + esc(u.when) + '</span></div></div><p>' + esc(P(u.intro)) + '</p><div class="tabs">' +
       tabs.map(([k, n]) => '<button data-tab="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + n + '</button>').join('') + '</div><div id="body"></div>';
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { location.hash = '#/unit/' + id + '/' + b.dataset.tab; });
     const body = document.getElementById('body');
-    if (tab === 'key') {
+    if (u.book && tab === 'key') {
+      body.innerHTML = HS.summary(u, db.lang === 'en' ? 1 : 0);
+    } else if (u.book && tab === 'story') {
+      lessonPage(u, body, Math.min(Math.max(Number(sub) || 1, 1), u.book.lessons.length) - 1);
+    } else if (tab === 'key') {
       const x = u.text, en = db.lang === 'en' ? 1 : 0, cells = s => { const c = s.split('|'); return [c[en], c[2 + en]]; };
       body.innerHTML = x.sec.map(s => '<div class="card sec"><h3>' + esc(s[en]) + '</h3><p>' + esc(s[2 + en]) + '</p></div>').join('') +
         '<div class="card"><h3>' + T('연표: 무슨 일이, 왜 중요했나', 'Timeline: what happened and why it mattered') + '</h3><ul class="timeline">' + u.timeline.map((r, i) => '<li><b>' + esc(r[0]) + '</b> <strong>' + esc(r[1 + en]) + '</strong><span>' + esc(x.tl[i].split('|')[en]) + '</span></li>').join('') + '</ul></div>' +
@@ -97,6 +103,26 @@
         window.speechSynthesis.speak(v);
       });
     }
+  }
+
+  function lessonPage(u, body, i) {
+    const en = db.lang === 'en' ? 1 : 0, b = u.book, key = 'b:' + u.id, go = n => '#/unit/' + u.id + '/story/' + (n + 1);
+    body.innerHTML = (i === 0 ? '<div class="card book">' + HS.figure(b.cover, T('카누를 타고 교역로를 오가던 사람들 (프랜시스 앤 홉킨스, 1869)', 'Canoes on the trade routes (Frances Anne Hopkins, 1869)')) + '<p class="big">❓ ' + esc(b.question[en]) + '</p><h3>🎯 ' + T('학습 목표', 'Learning goals') + '</h3><ul>' + b.goals.map(g => '<li>' + esc(g[en]) + '</li>').join('') + '</ul></div>' : '') +
+      '<div class="lessons">' + b.lessons.map((l, n) => '<a href="' + go(n) + '" class="' + (n === i ? 'on' : '') + '"><b>' + (n + 1) + (done(u).includes(n) ? ' ✅' : '') + '</b>' + esc(l.title[en]) + '</a>').join('') + '</div>' +
+      '<article class="card book" id="lesson"><h2>' + (i + 1) + '. ' + esc(b.lessons[i].title[en]) + '</h2><button id="say">🔊 ' + T('읽어 주기', 'Read aloud') + '</button>' + HS.lesson(u, i, en) +
+      '<button class="primary wide" id="read">' + T('다 읽었어요 +10', 'I read it +10') + (i + 1 < b.lessons.length ? T(' → 다음 과', ' → next lesson') : T(' → 퀴즈 풀기', ' → quiz')) + '</button></article>';
+    body.querySelector('#read').onclick = () => {
+      const r = me().read[key] || (me().read[key] = []);
+      if (!r.includes(i)) { r.push(i); gain(10); save(); }
+      location.hash = i + 1 < b.lessons.length ? go(i + 1) : '#/unit/' + u.id + '/quiz';
+    };
+    body.querySelector('#say').onclick = () => {
+      if (!window.speechSynthesis) return alert(T('이 브라우저는 읽어 주기를 지원하지 않아요.', 'Read aloud is not supported in this browser.'));
+      if (window.speechSynthesis.speaking) return hush();
+      const v = new SpeechSynthesisUtterance(HS.lessonText(u, i, en));
+      v.lang = en ? 'en-CA' : 'ko-KR';
+      window.speechSynthesis.speak(v);
+    };
   }
 
   /* 문제 한 개씩 풀기. finish(점수%) 는 끝났을 때 한 번 호출 */
@@ -214,7 +240,7 @@
   }
 
   function log() {
-    const read = Object.values(me().read).reduce((a, r) => a + r.length, 0), total = HS.units.reduce((a, u) => a + u.stories.length, 0);
+    const read = HS.units.reduce((a, u) => a + done(u).length, 0), total = HS.units.reduce((a, u) => a + parts(u), 0);
     app.innerHTML = '<h2>🏆 ' + T('내 기록', 'My log') + '</h2>' + hero(T('이야기 ', 'Stories read: ') + read + ' / ' + total) +
       GRADES.map(g => '<div class="card"><h3>' + T(g + '학년', 'Grade ' + g) + '</h3>' + HS.units.filter(u => u.grade === g).map(u => '<p><a href="#/unit/' + u.id + '">' + u.icon + ' ' + esc(P(u.title)) + '</a> <span class="stars">' + stars(u) + '</span><span class="bar"><i style="width:' + progress(u) + '%"></i></span></p>').join('') + '</div>').join('') +
       (me().exams.length ? '<div class="card"><h3>📝 ' + T('시험 기록', 'Test history') + '</h3>' + me().exams.slice(-20).reverse().map(examLine).join('') + '</div>' : '') +
@@ -226,7 +252,7 @@
     hush();
     header();
     const [, page, id, tab, round] = location.hash.split('/');
-    if (page === 'unit') unitPage(id, tab || 'story');
+    if (page === 'unit') unitPage(id, tab || 'story', round);
     else if (page === 'exam') exam(id, tab, round);
     else ({ wrong, log }[page] || home)();
   }
