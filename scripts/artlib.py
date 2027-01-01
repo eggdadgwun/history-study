@@ -226,6 +226,14 @@ def head(skin=0, hair='#5a3423', style='short', hat=None, mood='smile', iris='#5
     elif hat == 'kerchief':
         c = hatcol or '#4f7cff'
         b += O('M-94 -30 C-92 -140 92 -140 94 -30 C50 -74 -50 -74 -94 -30Z', c) + O('M74 -56 L124 -44 L98 -18Z', c, 4)
+    elif hat == 'helmet':
+        c = hatcol or '#6f7a4a'
+        b += O('M-100 -44 C-100 -150 100 -150 100 -44 Q0 -76 -100 -44Z', c) + line('M-104 -46 Q0 -80 104 -46', INK, 12)
+    elif hat == 'turban':
+        c = hatcol or '#fff3df'
+        b += O('M-98 -46 C-122 -150 122 -150 98 -46 Q0 -92 -98 -46Z', c) + line('M-92 -74 Q0 -140 78 -96 M-80 -104 Q0 -74 96 -66', '#c9bda4', 7) + C(0, -104, 13, '#d7363f', f'stroke="{INK}" stroke-width="4"')
+    elif hat == 'astro':
+        b += C(0, -6, 134, '#bfe6ff', f'fill-opacity="0.22" stroke="{INK}" stroke-width="7"') + line('M-96 -60 Q-70 -110 -20 -122', '#fff', 12)
     elif hat == 'crown':
         b += O('M-70 -86 L-78 -160 L-38 -122 L0 -172 L38 -122 L78 -160 L70 -86 Q0 -108 -70 -86Z', '#ffd166')
     return b
@@ -350,7 +358,7 @@ def fort(x, y, w=700, s=1.0, col='#b9b2a8'):
 
 def town(x, y, s=1.0, n=4, snow=False, lit='#ffe9a8'):
     cols = [('#f3e3c3', '#c0504d'), ('#e7cfc0', '#5a6b8c'), ('#efe6d6', '#7a4b3a'), ('#dfe5d6', '#b23a48')]
-    return ''.join(house(x + i * 190 * s, y - (i % 2) * 22 * s, s * (0.9 + (i % 2) * 0.15), *cols[i % 4], lit=lit, snow=snow) for i in range(n))
+    return ''.join(house(x + i * 190 * s, y - (i % 2) * 22 * s, s * (0.9 + (i % 2) * 0.15), *cols[i % 4], lit=lit, snow=snow) for i in range(int(n)))
 
 def parliament(x, y, s=1.0, wall='#d9cdb8', fire=False):
     lit = '#ffb347' if fire else '#ffe9a8'

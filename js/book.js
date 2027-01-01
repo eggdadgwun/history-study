@@ -24,6 +24,28 @@ const BLOCK = {
   pyramid: (b, en) => '<div class="pyramid">' + b[1].map((s, i) => '<div style="width:' + (46 + i * 13) + '%">' + esc(s[en]) + '</div>').join('') + '</div>'
 };
 
+/* 핵심 내용(u.text.sec)을 뼈대로 책을 만듭니다. 'ko|en' 형식의 문자열을 씁니다 */
+const pair = s => s.split('|');
+H.auto = (id, d) => {
+  const u = H.units.find(x => x.id === id), pics = (H.pictures || {})[id] || [];
+  const first = pics.flat()[0];
+  H.book(id, {
+    cover: first[0], coverCap: [first[1], first[2]], question: pair(d.q), goals: d.goals.map(pair),
+    lessons: d.lessons.map((l, i) => {
+      const sec = u.text.sec[i], imgs = pics[i] || [];
+      const blocks = [['p', sec[2], sec[3]], ['h'].concat(pair(l.h)), ['table', l.table[0].map(pair), l.table.slice(1).map(r => r.map(pair))],
+        ['h', '더 알아보기', 'Going further'], ['p'].concat(pair(l.more))];
+      if (imgs.length > 1) blocks.push(['pair'].concat(imgs.slice(0, 2)));
+      else if (imgs.length) blocks.push(['img'].concat(imgs[0]));
+      blocks.push(['note'].concat(pair(l.note)));
+      return { title: [sec[0], sec[1]], blocks, check: l.check.map(c => [...pair(c[0]), ...pair(c[1])].filter(Boolean)).map(c => [c[0], c[1], c[2], c[3]]) };
+    }),
+    cause: d.cause.map(c => c.map(pair)),
+    compareTitle: pair(d.compare[0]), compare: [d.compare[1].map(pair), d.compare.slice(2).map(r => r.map(pair))],
+    exam: d.exam.map(pair)
+  });
+};
+
 /* 장면 그림: img/art/<단원>-<과>-<번호>.svg */
 H.scenesOf = (u, i) => ((globalThis.SCENES[u.id] || [])[i] || []).map((s, n) => ({ key: u.id + '-' + (i + 1) + '-' + (n + 1), ko: s[0], en: s[1] }));
 H.artFigure = (s, en) => '<figure><img src="img/art/' + s.key + '.svg" class="art" width="1200" height="800" loading="lazy" alt="' + esc(en ? s.en : s.ko) + '"><figcaption>' + esc(en ? s.en : s.ko) + '<small>🎨 ' + (en ? 'Imagined illustration, not a historical source' : '상상해 그린 그림 (당시 자료가 아니에요)') + '</small></figcaption></figure>';
