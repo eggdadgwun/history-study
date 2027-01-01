@@ -320,13 +320,13 @@ Object.assign(globalThis.HS.images, {
   "by": "King George III",
   "lic": "Public domain"
  },
- "quebec_act": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Coat_of_arms_of_Great_Britain_%281714%E2%80%931801%29.svg/960px-Coat_of_arms_of_Great_Britain_%281714%E2%80%931801%29.svg.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Great_Britain_(1714%E2%80%931801).svg",
+ "guy_carleton_1st_baron_dorchester": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/d/df/Guy_Carleton.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Guy_Carleton.jpg",
   "w": 960,
-  "h": 960,
-  "by": "Sodacan",
-  "lic": "CC BY-SA 3.0"
+  "h": 1124,
+  "by": "Unknown author",
+  "lic": "Public domain"
  },
  "john_norton_mohawk_chief": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Mather_Brown_-_Portrait_of_Major_John_Norton_as_Mohawk_Chief_Teyoninhokarawen_-_Google_Art_Project.jpg/960px-Mather_Brown_-_Portrait_of_Major_John_Norton_as_Mohawk_Chief_Teyoninhokarawen_-_Google_Art_Project.jpg",
@@ -408,13 +408,13 @@ Object.assign(globalThis.HS.images, {
   "by": "Walter Seymour Allward",
   "lic": "Public domain"
  },
- "statute_of_westminster_1931": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Coat_of_arms_of_the_United_Kingdom_%281901%E2%80%931952%29.svg/960px-Coat_of_arms_of_the_United_Kingdom_%281901%E2%80%931952%29.svg.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_United_Kingdom_(1901%E2%80%931952).svg",
+ "1926_imperial_conference": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/5/57/ImperialConferenceDinner1926.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:ImperialConferenceDinner1926.jpg",
   "w": 960,
-  "h": 952,
-  "by": "Sodacan",
-  "lic": "CC BY-SA 3.0"
+  "h": 743,
+  "by": "The Times / Library and Archives Canada / C-026109",
+  "lic": "Public domain"
  },
  "emily_carr": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Emily_Carr_%28I0007935%29.jpg/960px-Emily_Carr_%28I0007935%29.jpg",
@@ -488,6 +488,14 @@ Object.assign(globalThis.HS.images, {
   "by": "Kat Baulu",
   "lic": "CC BY 2.0"
  },
+ "andr_laurendeau": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/4/45/Andr%C3%A9_Laurendeau.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Laurendeau.jpg",
+  "w": 960,
+  "h": 639,
+  "by": "Not mentioned in the source",
+  "lic": "Public domain"
+ },
  "terry_fox": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/2/2c/TerryFoxToronto19800712.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:TerryFoxToronto19800712.JPG",
@@ -505,4 +513,4 @@ Object.assign(globalThis.HS.images, {
   "lic": "CC BY-SA 3.0"
  }
 });
-globalThis.HS.pictures = Object.assign(globalThis.HS.pictures || {}, {"g12w1": [[["vasco_da_gama", "인도 항로를 연 바스쿠 다 가마.", "Vasco da Gama."], ["caravel", "원양 항해에 쓴 캐러벨선.", "A caravel."]], [["christopher_columbus", "콜럼버스(후대 초상).", "Columbus, a later portrait."], ["bartolom_de_las_casas", "원주민 학대를 고발한 라스 카사스.", "Bartolomé de las Casas."]], [["martin_luther", "종교 개혁의 마르틴 루터.", "Martin Luther."], ["turtle_ship", "거북선 복원 자료.", "A turtle ship."]], [["columbian_exchange", "대륙 사이에 오간 작물과 동물.", "The Columbian exchange."], ["peace_of_westphalia", "베스트팔렌 조약을 그린 그림.", "The Peace of Westphalia."]]], "g12w2": [[["galileo_galilei", "갈릴레오 갈릴레이.", "Galileo Galilei."], ["isaac_newton", "아이작 뉴턴.", "Isaac Newton."]], [["john_locke", "존 로크.", "John Locke."], ["mary_wollstonecraft", "메리 울스턴크래프트.", "Mary Wollstonecraft."]], [["louis_xiv", "태양왕 루이 14세.", "Louis XIV."], ["glorious_revolution", "명예혁명 관련 그림.", "The Glorious Revolution."]], [["storming_of_the_bastille", "바스티유 습격을 그린 그림.", "The storming of the Bastille."], ["declaration_of_the_rights_of_man_and_of_the_citizen", "인간과 시민의 권리 선언.", "Declaration of the Rights of Man."]]], "g12w3": [[["napoleon", "나폴레옹.", "Napoleon."], ["congress_of_vienna", "빈 회의를 그린 그림.", "The Congress of Vienna."]], [["steam_engine", "증기 기관.", "A steam engine."], ["karl_marx", "카를 마르크스.", "Karl Marx."]], [["scramble_for_africa", "아프리카 분할을 보여 주는 지도.", "Map of the Scramble for Africa."], ["toussaint_louverture", "아이티 혁명의 투생 루베르튀르.", "Toussaint Louverture."]], [["meiji_restoration", "메이지 유신 관련 그림.", "The Meiji Restoration."], ["sim_n_bol_var", "남아메리카 독립의 시몬 볼리바르.", "Simón Bolívar."]]], "g12w4": [[["vladimir_lenin", "러시아 혁명의 레닌.", "Vladimir Lenin."], ["march_first_movement", "3·1 운동의 당시 사진.", "The March First Movement."]], [["yu_gwan_sun", "유관순.", "Yu Gwan-sun."], ["treaty_of_versailles", "베르사유 조약.", "The Treaty of Versailles."]], [["korean_war", "6·25 전쟁의 당시 사진.", "The Korean War."], ["mahatma_gandhi", "간디.", "Mahatma Gandhi."]], [["nelson_mandela", "넬슨 만델라.", "Nelson Mandela."], ["united_nations", "유엔의 상징.", "The United Nations."]]], "g12c1": [[["totem_pole", "태평양 연안의 토템 폴.", "Totem poles of the Pacific Coast."], ["inuksuk", "이눅슈크.", "An inuksuk."]], [["l_anse_aux_meadows", "노르스인의 유적 랑스 오 메도즈.", "L’Anse aux Meadows."], ["samuel_de_champlain", "샹플랭(후대의 상상 초상).", "Champlain, an imagined later portrait."]], [["wampum", "왐펌.", "Wampum."], ["great_peace_of_montreal", "1701년 대평화 조약 문서.", "The Great Peace of 1701."]], [["kondiaronk", "외교가 콘디아롱크 관련 자료.", "Kondiaronk, diplomat."], ["royal_proclamation_of_1763", "1763년 국왕 선언.", "The Royal Proclamation of 1763."]]], "g12c2": [[["quebec_act", "퀘벡법 관련 자료.", "The Quebec Act."], ["john_norton_mohawk_chief", "존 노턴.", "John Norton."]], [["rebellions_of_1837_1838", "1837년 반란의 전투를 그린 그림.", "The rebellions of 1837."], ["james_bruce_8th_earl_of_elgin", "책임 정부 시기의 엘긴 총독.", "Lord Elgin."]], [["fran_ois_xavier_garneau", "역사가 가르노.", "François-Xavier Garneau."], ["mary_ann_shadd", "신문을 펴낸 메리 앤 섀드 캐리.", "Mary Ann Shadd Cary."]], [["underground_railroad", "지하철도 경로 지도.", "Routes of the Underground Railroad."], ["canadian_confederation", "연방 결성 관련 그림.", "Confederation."]]], "g12c3": [[["last_spike_canadian_pacific_railway", "마지막 못 박기(1885).", "The last spike, 1885."], ["henri_bourassa", "두 언어의 캐나다를 말한 앙리 부라사.", "Henri Bourassa."]], [["canadian_national_vimy_memorial", "비미 추모비.", "The Vimy Memorial."], ["statute_of_westminster_1931", "웨스트민스터 법.", "The Statute of Westminster."]], [["emily_carr", "화가 에밀리 카.", "Emily Carr."], ["lucy_maud_montgomery", "『빨강 머리 앤』의 몽고메리.", "L. M. Montgomery."]], [["pauline_johnson", "시인 폴린 존슨.", "Pauline Johnson."], ["lawren_harris", "7인의 화가 로렌 해리스.", "Lawren Harris."]]], "g12c4": [[["flag_of_canada", "캐나다 국기.", "The flag of Canada."], ["vincent_massey", "빈센트 매시.", "Vincent Massey."]], [["adrienne_clarkson", "홍콩 출신 총독 에이드리언 클락슨.", "Adrienne Clarkson."], ["canadian_museum_of_immigration_at_pier_21", "이민의 관문 피어 21.", "Pier 21."]], [["alanis_obomsawin", "다큐멘터리 감독 알라니스 오봄사윈.", "Alanis Obomsawin."]], [["terry_fox", "희망의 마라톤 테리 폭스.", "Terry Fox."], ["canadian_multiculturalism_act", "다문화주의 법 관련 자료.", "The Multiculturalism Act."]]]});
+globalThis.HS.pictures = Object.assign(globalThis.HS.pictures || {}, {"g12w1": [[["vasco_da_gama", "인도 항로를 연 바스쿠 다 가마.", "Vasco da Gama."], ["caravel", "원양 항해에 쓴 캐러벨선.", "A caravel."]], [["christopher_columbus", "콜럼버스(후대 초상).", "Columbus, a later portrait."], ["bartolom_de_las_casas", "원주민 학대를 고발한 라스 카사스.", "Bartolomé de las Casas."]], [["martin_luther", "종교 개혁의 마르틴 루터.", "Martin Luther."], ["turtle_ship", "거북선 복원 자료.", "A turtle ship."]], [["columbian_exchange", "아메리카에서 다른 대륙으로 건너간 작물, 옥수수.", "Maize, one of the crops that travelled from the Americas."], ["peace_of_westphalia", "조약 협상이 열린 도시 뮌스터의 시청사.", "Münster’s town hall, where the peace was negotiated."]]], "g12w2": [[["galileo_galilei", "갈릴레오 갈릴레이.", "Galileo Galilei."], ["isaac_newton", "아이작 뉴턴.", "Isaac Newton."]], [["john_locke", "존 로크.", "John Locke."], ["mary_wollstonecraft", "메리 울스턴크래프트.", "Mary Wollstonecraft."]], [["louis_xiv", "태양왕 루이 14세.", "Louis XIV."], ["glorious_revolution", "명예혁명 관련 그림.", "The Glorious Revolution."]], [["storming_of_the_bastille", "바스티유 습격을 그린 그림.", "The storming of the Bastille."], ["declaration_of_the_rights_of_man_and_of_the_citizen", "인간과 시민의 권리 선언.", "Declaration of the Rights of Man."]]], "g12w3": [[["napoleon", "나폴레옹.", "Napoleon."], ["congress_of_vienna", "빈 회의 뒤의 유럽 지도.", "Europe after the Congress of Vienna."]], [["steam_engine", "증기의 힘으로 달리는 증기 기관차.", "A steam locomotive."], ["karl_marx", "카를 마르크스.", "Karl Marx."]], [["scramble_for_africa", "아프리카 분할을 보여 주는 지도.", "Map of the Scramble for Africa."], ["toussaint_louverture", "아이티 혁명의 투생 루베르튀르.", "Toussaint Louverture."]], [["meiji_restoration", "메이지 유신 시기의 메이지 천황.", "Emperor Meiji."], ["sim_n_bol_var", "남아메리카 독립의 시몬 볼리바르.", "Simón Bolívar."]]], "g12w4": [[["vladimir_lenin", "러시아 혁명의 레닌.", "Vladimir Lenin."], ["march_first_movement", "3·1 운동의 당시 사진.", "The March First Movement."]], [["yu_gwan_sun", "유관순.", "Yu Gwan-sun."], ["treaty_of_versailles", "베르사유 조약.", "The Treaty of Versailles."]], [["korean_war", "6·25 전쟁의 당시 사진.", "The Korean War."], ["mahatma_gandhi", "간디.", "Mahatma Gandhi."]], [["nelson_mandela", "넬슨 만델라.", "Nelson Mandela."], ["united_nations", "유엔의 상징.", "The United Nations."]]], "g12c1": [[["totem_pole", "태평양 연안의 토템 폴.", "Totem poles of the Pacific Coast."], ["inuksuk", "이눅슈크.", "An inuksuk."]], [["l_anse_aux_meadows", "노르스인의 유적 랑스 오 메도즈.", "L’Anse aux Meadows."], ["samuel_de_champlain", "1609년 전투의 샹플랭을 그린 판화(책의 삽화).", "An engraving showing Champlain in a 1609 battle."]], [["wampum", "왐펌.", "Wampum."], ["great_peace_of_montreal", "1701년 대평화 조약 문서.", "The Great Peace of 1701."]], [["kondiaronk", "1701년 조약에 남은 콘디아롱크(\"르 라\")의 표시.", "The mark of Kondiaronk (\"Le Rat\") from 1701."], ["royal_proclamation_of_1763", "1763년 국왕 선언.", "The Royal Proclamation of 1763."]]], "g12c2": [[["guy_carleton_1st_baron_dorchester", "퀘벡법 시기의 총독 가이 칼턴.", "Guy Carleton, governor at the time of the Quebec Act."], ["john_norton_mohawk_chief", "존 노턴.", "John Norton."]], [["rebellions_of_1837_1838", "1837년 반란의 전투를 그린 그림.", "The rebellions of 1837."], ["james_bruce_8th_earl_of_elgin", "책임 정부 시기의 엘긴 총독.", "Lord Elgin."]], [["fran_ois_xavier_garneau", "역사가 가르노.", "François-Xavier Garneau."], ["mary_ann_shadd", "신문을 펴낸 메리 앤 섀드 캐리.", "Mary Ann Shadd Cary."]], [["underground_railroad", "지하철도 경로 지도.", "Routes of the Underground Railroad."], ["canadian_confederation", "연방 결성 관련 그림.", "Confederation."]]], "g12c3": [[["last_spike_canadian_pacific_railway", "마지막 못 박기(1885).", "The last spike, 1885."], ["henri_bourassa", "두 언어의 캐나다를 말한 앙리 부라사.", "Henri Bourassa."]], [["canadian_national_vimy_memorial", "비미 추모비.", "The Vimy Memorial."], ["1926_imperial_conference", "1926년 제국 회의에 모인 지도자들.", "Leaders at the 1926 Imperial Conference."]], [["emily_carr", "화가 에밀리 카.", "Emily Carr."], ["lucy_maud_montgomery", "『빨강 머리 앤』의 몽고메리.", "L. M. Montgomery."]], [["pauline_johnson", "시인 폴린 존슨.", "Pauline Johnson."], ["lawren_harris", "7인의 화가 로렌 해리스.", "Lawren Harris."]]], "g12c4": [[["flag_of_canada", "캐나다 국기.", "The flag of Canada."], ["vincent_massey", "빈센트 매시.", "Vincent Massey."]], [["adrienne_clarkson", "홍콩 출신 총독 에이드리언 클락슨.", "Adrienne Clarkson."], ["canadian_museum_of_immigration_at_pier_21", "이민의 관문 피어 21.", "Pier 21."]], [["alanis_obomsawin", "다큐멘터리 감독 알라니스 오봄사윈.", "Alanis Obomsawin."], ["andr_laurendeau", "이중 언어·문화 위원회의 공동 위원장 앙드레 로랑도.", "André Laurendeau, co-chair of the B and B Commission."]], [["terry_fox", "희망의 마라톤 테리 폭스.", "Terry Fox."], ["canadian_multiculturalism_act", "다문화주의 법을 만든 연방 의회 건물.", "Parliament, which passed the Multiculturalism Act."]]]});
