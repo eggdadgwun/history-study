@@ -8,7 +8,7 @@ for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) {
   new Function(code); // 문법 검사
   if (!/js\/(version|app|update)\.js/.test(src)) (0, eval)(code);
 }
-const { units, question, paper, pics, picture, images, lesson, summary } = globalThis.HS;
+const { units, question, paper, pics, picture, images, lesson, summary, maps, mindmap } = globalThis.HS;
 assert.equal(units.length, 28);
 assert.deepEqual([...new Set(units.map(u => u.grade))].sort((a, b) => a - b), [7, 8, 10, 11, 12]);
 assert.equal(new Set(units.map(u => u.id)).size, units.length, '단원 id 중복');
@@ -24,6 +24,9 @@ for (const u of units) {
   for (const s of u.text.sec) assert.ok(s.length === 4 && s.every(filled), u.id + ' sec');
   for (const s of [...u.text.who, ...u.text.words]) assert.equal(s.split('|').length, 4, u.id + ' ' + s);
   for (const s of u.text.tl) assert.equal(s.split('|').length, 2, u.id + ' ' + s);
+  assert.equal(maps[u.id].length, 4, u.id + ' 마인드맵');
+  for (const b of maps[u.id]) assert.ok(b.length === 6 && b.every(filled) && b[4].split('|').length >= 2 && b[4].split('|').length === b[5].split('|').length, u.id + ' 마인드맵 ' + b[0]);
+  for (const en of [0, 1]) for (const hide of [false, true]) assert.ok(!/undefined|NaN/.test(mindmap(u, en, hide)), u.id + ' 마인드맵 화면');
   assert.equal(u.written.length, 2, u.id);
   for (const w of u.written) assert.ok(w.length === 6 && w.every(filled) && w[2].split(';').length === 3 && w[3].split(';').length === 3, u.id + ' written ' + w[0]);
   if (u.book) {
