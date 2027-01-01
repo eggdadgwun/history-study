@@ -316,8 +316,8 @@ Tariffs, rail and immigration bound the country but bred regional grievance; Can
 메르시에와 부라사, 그루 신부는 언어와 신앙, 두 민족의 계약을 강조했어요. 학교 문제가 불만을 키웠어요.
 Mercier, Bourassa and Abbé Groulx stressed language, faith and a pact of two peoples amid school disputes.
 ## 서부와 원주민|West and Nations
-리엘 이후에도 메티스와 원주민은 땅과 권리를 요구했고, F. O. 로프트는 1919년 전국 원주민 단체를 조직했어요. 1927년 법은 토지 소송 비용 모금을 막았어요.
-F. O. Loft organized a national Indigenous league in 1919; a 1927 law barred fundraising for land claims.
+리엘 이후에도 메티스와 원주민은 땅과 권리를 요구했고, F. O. 로프트는 1919년 전국 원주민 단체를 조직했어요. 1927년 법은 정부 허가 없이 토지 소송 비용을 모으는 것을 막았어요.
+F. O. Loft organized a national Indigenous league in 1919; a 1927 law barred raising money for land claims without government permission.
 ## 원인과 결과|Causes and effects
 "하나의 캐나다다움"은 합의된 적이 없어요.
 No single Canadianness was ever agreed.`,

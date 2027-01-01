@@ -58,8 +58,8 @@ H.deep('g11a2', [
 1803년 나폴레옹에게서 루이지애나를 사들여 영토가 거의 두 배가 됐고, 루이스와 클라크 탐험대는 쇼쇼니 여성 사카자위아의 도움으로 태평양에 닿았어요. "명백한 운명"을 내세운 사람들은 확장이 신의 뜻이라고 주장했어요.
 The Louisiana Purchase nearly doubled the country; Lewis and Clark, aided by Sacagawea, reached the Pacific, and “Manifest Destiny” cast expansion as providential.
 ## 전개: 눈물의 길과 전쟁|Removal and war
-1830년 인디언 이주법에 체로키는 대법원에서 이겼지만 잭슨 정부는 따르지 않았어요. 1838년 약 1만 6천 명이 강제로 걸었고 수천 명이 숨졌어요. 멕시코 전쟁(1846~48)으로 캘리포니아와 남서부를 얻었고, 1848년 금이 발견돼 사람이 몰렸어요.
-The Cherokee won in the Supreme Court, but removal proceeded; thousands died on the Trail of Tears. War with Mexico brought the Southwest, and the 1848 gold rush followed.
+1830년 인디언 이주법이 만들어졌어요. 1832년 대법원은 조지아주의 법이 체로키 땅에서 효력이 없다고 판결했지만 주 정부와 잭슨 대통령은 따르지 않았어요. 1838년 약 1만 6천 명이 강제로 걸었고 수천 명이 숨졌어요. 멕시코 전쟁(1846~48)으로 캘리포니아와 남서부를 얻었고, 1848년 금이 발견돼 사람이 몰렸어요.
+After the 1830 Removal Act, the Supreme Court ruled in 1832 that Georgia’s laws had no force on Cherokee land, but it was ignored and removal proceeded; thousands died on the Trail of Tears. War with Mexico brought the Southwest, and the 1848 gold rush followed.
 ## 전개: 북부의 산업|Northern industry
 운하, 철도, 전신이 시장을 잇고 아일랜드와 독일 이민자가 공장에서 일했어요. 남부는 조면기 덕에 면화가 폭발해 노예제가 더 커졌어요.
 Canals, railroads and telegraph linked markets and immigrants filled factories, while the cotton gin expanded slavery in the South.
@@ -133,8 +133,8 @@ Power grew while opinion split over global responsibility.`,
 자동차와 할부 구매, 재즈와 할렘 르네상스가 꽃폈어요. 한편 1924년 이민법은 남동유럽과 아시아 이민을 크게 막았고, KKK가 다시 커졌어요. 1921년 털사의 흑인 거리는 백인 폭도에게 파괴됐어요.
 Cars, credit, jazz and the Harlem Renaissance flourished alongside the 1924 immigration law, a revived Klan and the 1921 Tulsa massacre.
 ## 대공황과 뉴딜|Depression and New Deal
-실업률이 25% 안팎까지 오르고 은행 수천 곳이 무너졌어요. 루스벨트는 "우리가 두려워할 것은 두려움 자체"라며 난롯가 담화로 국민에게 설명했어요. 일자리 사업으로 도로와 학교를 짓고 사회 보장을 만들었지만, 많은 흑인과 농업 노동자는 혜택에서 빠지기도 했어요.
-Unemployment neared 25% and thousands of banks failed. Roosevelt’s fireside chats and New Deal built works and Social Security, though many Black and farm workers were excluded.
+실업률이 25% 안팎까지 오르고 은행 수천 곳이 무너졌어요. 루스벨트는 "우리가 두려워할 것은 두려움 자체"라고 취임 연설에서 말했고, 라디오 "난롯가 담화"로 정책을 국민에게 설명했어요. 일자리 사업으로 도로와 학교를 짓고 사회 보장을 만들었지만, 많은 흑인과 농업 노동자는 혜택에서 빠지기도 했어요.
+Unemployment neared 25% and thousands of banks failed. Roosevelt said in his inaugural address that “the only thing we have to fear is fear itself” and explained policy in fireside chats; the New Deal built works and Social Security, though many Black and farm workers were excluded.
 ## 2차 대전|World War II
 "민주주의의 병기창"으로 무기를 대다 1941년 12월 7일 진주만 공격 뒤 참전했어요. 여성이 공장에서 일했고 나바호 암호병이 활약했어요. 1944년 노르망디, 1945년 이오지마·오키나와를 거쳐 전쟁이 끝났어요.
 The “arsenal of democracy” entered after Pearl Harbor; women staffed factories and Navajo code talkers served, through Normandy and the Pacific to victory in 1945.
@@ -160,8 +160,8 @@ H.deep('g11a4', [
 소련은 동유럽에 공산 정권을 세웠고, 미국은 이를 팽창으로 보았어요. 1947년 트루먼 독트린과 마셜 플랜, 1948년 베를린 공수, 1949년 NATO와 소련의 핵실험이 이어졌어요.
 Soviet control of Eastern Europe led to the Truman Doctrine, Marshall Plan, Berlin Airlift, NATO and the Soviet bomb in 1949.
 ## 뜨거운 전쟁들|Hot wars
-1950년 6·25 전쟁에서 미국은 유엔군을 이끌었고 약 3만 6천 명이 전사했어요. 베트남에서는 "도미노"를 막는다며 개입을 키웠고, 1968년 구정 공세 뒤 반전 여론이 커졌어요. 베트남인은 수백만 명이 희생됐어요.
-The US led UN forces in Korea, losing about 36,000; in Vietnam escalation, the 1968 Tet Offensive and protest followed, with Vietnamese dead in the millions.
+1950년 6·25 전쟁에서 미국은 유엔군을 이끌었고 약 3만 6천 명이 전사했어요. 베트남에서는 "도미노"를 막는다며 개입을 키웠고, 1968년 구정 공세 뒤 반전 여론이 커졌어요. 베트남인 희생자는 추정에 따라 약 100만~300만 명이에요.
+The US led UN forces in Korea, losing about 36,000; in Vietnam escalation, the 1968 Tet Offensive and protest followed, with estimates of Vietnamese dead ranging from about one to three million.
 ## 공포의 정치|Fear at home
 매카시 상원 의원은 증거 없이 공산주의자라며 사람들을 몰았고, 많은 이가 일자리를 잃었어요. 1957년 스푸트니크는 우주 경쟁을 열어 1969년 아폴로 11호의 달 착륙으로 이어졌어요.
 McCarthy’s unproven charges cost many their jobs; Sputnik sparked the space race that led to the 1969 Moon landing.
@@ -223,8 +223,8 @@ A “revolution” that took millennia.`,
 "강 사이의 땅"에서 우르, 우루크 같은 도시 국가가 생겼어요. 쐐기 문자는 처음에 곡식과 가축 장부였고, 점차 법과 『길가메시 서사시』를 적었어요. 바퀴와 60진법도 나왔어요. 기원전 1750년 무렵 함무라비가 법을 비석에 새겼어요.
 Between the rivers, city-states such as Ur and Uruk rose; cuneiform began as accounting and grew to law and the Epic of Gilgamesh, with wheels and base-60; Hammurabi carved his laws around 1750 BCE.
 ## 이집트와 누비아|Egypt and Nubia
-나일강의 해마다 넘침이 농사를 도왔어요. 파라오는 신의 대리자였고 대피라미드는 기원전 2560년 무렵 지어졌어요. 일꾼은 노예가 아니라 식량을 받은 노동자가 많았다는 발굴 증거가 있어요. 남쪽의 누비아(쿠시)도 강한 왕국이었어요.
-The Nile’s floods sustained pharaohs; the Great Pyramid dates to about 2560 BCE, built largely by provisioned workers, and Nubian Kush was a powerful neighbour.
+나일강의 해마다 넘침이 농사를 도왔어요. 파라오는 신의 대리자였고 대피라미드는 기원전 2500년대에 지어졌어요. 일꾼은 노예가 아니라 식량을 받은 노동자가 많았다는 발굴 증거가 있어요. 남쪽의 누비아(쿠시)도 강한 왕국이었어요.
+The Nile’s floods sustained pharaohs; the Great Pyramid dates to the 2500s BCE, built largely by provisioned workers, and Nubian Kush was a powerful neighbour.
 ## 인더스, 중국, 아메리카|Indus, China, the Americas
 모헨조다로는 반듯한 길과 하수도를 갖췄지만 문자는 아직 해독되지 않았어요. 상나라는 거북 껍데기와 뼈에 점친 내용을 새겼어요. 페루의 카랄과 멕시코의 올멕은 독자적으로 발전했어요.
 Mohenjo-daro had planned drains and an undeciphered script; Shang diviners inscribed bones; Caral and the Olmec developed independently.
