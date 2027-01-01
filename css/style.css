@@ -212,3 +212,21 @@ p.big{font-size:1.12em;font-weight:800}
 .book .tale{margin:18px 0;padding:2px 14px 6px;background:#fff8ec;border-radius:14px}
 .book .tale h4{margin:14px 0 4px}
 #voice { max-width: 55%; vertical-align: middle; }
+
+/* 마인드맵 */
+.utabs{flex-wrap:wrap}.utabs button{flex:1 0 auto;padding:9px 10px}
+.mm{margin:14px 0;word-break:keep-all;overflow-wrap:anywhere}
+.mmroot{background:#4b3fd1;color:#fff;border-radius:22px;padding:14px 18px;position:relative;z-index:1}.mmroot b{display:block;font-size:1.25em}
+.m0{--c:#4b3fd1;--t:#eceafd}.m1{--c:#14766b;--t:#dcf1ed}.m2{--c:#b4480f;--t:#fde8d9}.m3{--c:#b02561;--t:#fbe3ec}
+.mmb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:center;padding:20px 0 0 32px}
+.mmb::before{content:'';position:absolute;left:12px;top:0;bottom:0;border-left:4px solid #b9b2f3}.mmb:last-child::before{bottom:calc(50% - 10px)}
+.mmc{position:relative;background:#fff;border:3px solid var(--c);border-radius:18px;padding:10px 14px}
+.mmc::before,.mmc::after{content:'';position:absolute;top:50%;border-top:4px solid var(--c)}.mmc::before{right:100%;width:20px;margin-right:3px}.mmc::after{left:100%;width:24px;margin-left:3px;border-top-width:3px}
+.mmc h3{color:var(--c);margin:0}.mmc small{color:var(--muted)}.mmc p{margin:4px 0 0}
+.mmb ul{list-style:none;margin:0;padding:0}
+.mmb li{position:relative;padding:4px 0}
+.mmb li::before{content:'';position:absolute;right:100%;width:17px;top:50%;border-top:3px solid var(--c)}
+.mmb li::after{content:'';position:absolute;right:calc(100% + 14px);top:0;bottom:0;border-left:3px solid var(--c)}.mmb li:first-child::after{top:50%}.mmb li:last-child::after{bottom:50%}
+.mmb li span,.mmb li button{display:block;width:100%;background:var(--t);border:2px solid var(--t);border-radius:12px;padding:6px 12px;text-align:left;box-shadow:none}
+.mmb li button{background:#fff;border:2px dashed var(--c);color:var(--muted);min-height:44px}.mmb li button.show{background:var(--t);border-style:solid;border-color:var(--t);color:var(--ink)}
+@media(max-width:600px){.mmb{grid-template-columns:minmax(0,1fr);padding-left:24px}.mmb::before{left:6px}.mmb:last-child::before{bottom:auto;height:60px}.mmc::before{top:40px;width:15px}.mmc::after{display:none}.mmb ul{padding:4px 0 0 28px}.mmb li:first-child::after{top:-8px}}

@@ -60,12 +60,20 @@
     const u = unit(id);
     if (!u) return home();
     db.grade = u.grade;
-    const tabs = [['story', u.book ? T('📖 본문', '📖 Lessons') : T('📖 이야기', '📖 Stories')], ['key', T('🗺️ 핵심', '🗺️ Key ideas')], ['quiz', T('✏️ 퀴즈', '✏️ Quiz')], ['think', T('💭 생각', '💭 Think')]];
-    app.innerHTML = '<a class="back" href="#/">← ' + T('단원 목록', 'All units') + '</a><div class="unithead"><span class="emoji big">' + u.icon + '</span><div><h2>' + esc(P(u.title)) + '</h2><span class="ca">' + esc(P(u.course)) + ' · ' + esc(u.when) + '</span></div></div><p>' + esc(P(u.intro)) + '</p><div class="tabs">' +
+    const tabs = [['story', u.book ? T('📖 본문', '📖 Lessons') : T('📖 이야기', '📖 Stories')], ['map', T('🧠 마인드맵', '🧠 Mind map')], ['key', T('🗺️ 핵심', '🗺️ Key ideas')], ['quiz', T('✏️ 퀴즈', '✏️ Quiz')], ['think', T('💭 생각', '💭 Think')]];
+    app.innerHTML = '<a class="back" href="#/">← ' + T('단원 목록', 'All units') + '</a><div class="unithead"><span class="emoji big">' + u.icon + '</span><div><h2>' + esc(P(u.title)) + '</h2><span class="ca">' + esc(P(u.course)) + ' · ' + esc(u.when) + '</span></div></div><p>' + esc(P(u.intro)) + '</p><div class="tabs utabs">' +
       tabs.map(([k, n]) => '<button data-tab="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + n + '</button>').join('') + '</div><div id="body"></div>';
     app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { location.hash = '#/unit/' + id + '/' + b.dataset.tab; });
     const body = document.getElementById('body');
-    if (u.book && tab === 'key') {
+    if (tab === 'map') {
+      const draw = hide => {
+        body.innerHTML = '<button id="mmhide" aria-pressed="' + hide + '">' + (hide ? T('👀 예시 모두 보기', '👀 Show all examples') : T('🙈 예시 가리고 떠올리기', '🙈 Hide examples and recall')) + '</button>' + HS.mindmap(u, db.lang === 'en' ? 1 : 0, hide);
+        const b = body.querySelector('#mmhide');
+        b.onclick = () => { draw(!hide); body.querySelector('#mmhide').focus(); };
+        body.querySelectorAll('[data-ex]').forEach(x => x.onclick = () => { x.textContent = x.dataset.ex; x.classList.add('show'); });
+      };
+      draw(false);
+    } else if (u.book && tab === 'key') {
       body.innerHTML = HS.summary(u, db.lang === 'en' ? 1 : 0);
     } else if (u.book && tab === 'story') {
       lessonPage(u, body, Math.min(Math.max(Number(sub) || 1, 1), u.book.lessons.length) - 1);
