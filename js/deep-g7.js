@@ -94,8 +94,8 @@ The Act helped French language and faith survive, but American colonists counted
 1775년 13개 식민지에서 전쟁이 시작됐어요. 모두가 독립을 원한 것은 아니었어요. 영국에 충성한 왕당파(Loyalists)는 재산을 빼앗기거나 폭행을 당하기도 했어요. 1783년 전쟁이 끝나자 약 4만~5만 명이 지금의 캐나다로 왔어요. 이들 중에는 농부, 상인, 군인뿐 아니라 자유를 약속받은 흑인 약 3천 명, 그리고 그들이 데려온 노예가 된 사람들도 있었어요.
 War broke out in the Thirteen Colonies in 1775, and many stayed loyal, some losing property or suffering violence. After 1783 roughly 40,000–50,000 came north, including about 3,000 free Black Loyalists and also people still held in slavery.
 ## 전개: 새 땅에서의 고생|Hardship in a new land
-왕당파는 땅과 식량, 연장을 지원받았지만 숲을 베고 집을 짓는 일은 고됐어요. 1784년 뉴브런즈윅이 따로 생겼어요. 흑인 왕당파는 약속보다 작고 척박한 땅을 늦게 받거나 아예 받지 못했고, 버치타운 같은 곳에서 차별과 폭동을 겪어 일부는 1792년 아프리카의 시에라리온으로 떠났어요. 영국 편에 섰던 하우데노사우니는 타옌데네게아(조지프 브랜트)를 따라 그랜드강 가에 새 터전을 얻었어요.
-Loyalists got land, rations and tools, but clearing forest was hard. New Brunswick was created in 1784. Black Loyalists often got poor land late or none, faced a riot at Birchtown, and some left for Sierra Leone in 1792. Haudenosaunee allies under Joseph Brant settled along the Grand River.
+왕당파는 땅과 식량, 연장을 지원받았지만 숲을 베고 집을 짓는 일은 고됐어요. 1784년 뉴브런즈윅이 따로 생겼어요. 흑인 왕당파는 약속보다 작고 척박한 땅을 늦게 받거나 아예 받지 못했고, 1784년에는 셸번에서 시작해 버치타운까지 번진 폭동으로 공격을 받아, 일부는 1792년 아프리카의 시에라리온으로 떠났어요. 영국 편에 섰던 하우데노사우니는 타옌데네게아(조지프 브랜트)를 따라 그랜드강 가에 새 터전을 얻었어요.
+Loyalists got land, rations and tools, but clearing forest was hard. New Brunswick was created in 1784. Black Loyalists often got poor land late or none, were attacked in the 1784 Shelburne riot, which spread to Birchtown, and some left for Sierra Leone in 1792. Haudenosaunee allies under Joseph Brant settled along the Grand River.
 ## 전개: 1791년 헌법법|The Constitutional Act of 1791
 새로 온 영국계는 영국식 법과 선출된 의회를 원했고, 프랑스계는 자기 법을 지키고 싶어 했어요. 영국은 1791년 퀘벡을 둘로 나눴어요. 상류 쪽 어퍼 캐나다(지금의 온타리오)는 영국법, 하류 쪽 로어 캐나다(지금의 퀘벡)는 프랑스 민법을 유지했어요. 두 곳 모두 선출 의회를 두었지만, 총독과 그가 임명한 평의회가 법을 막을 수 있었어요.
 English newcomers wanted English law and an assembly; French Canadians wanted their own law. In 1791 Quebec was split into Upper Canada (English law) and Lower Canada (French civil law). Both had elected assemblies, but appointed councils and governors could block them.
@@ -133,8 +133,8 @@ Early victories gave confidence and drew waverers to the British side. Show with
 1813년 4월 미국군은 어퍼 캐나다의 수도 요크(지금의 토론토)를 점령하고 의사당 등을 불태웠어요. 호수에서는 배를 만드는 경쟁이 벌어졌고, 9월 이리호 해전에서 미국이 이겨 서부의 보급로가 끊겼어요. 10월 템스강 전투에서 영국군이 후퇴하고 테쿰세가 전사하면서 원주민 연합의 꿈은 큰 타격을 입었어요.
 In April 1813 Americans took York (Toronto) and burned public buildings. After winning on Lake Erie in September they cut western supply, and at the Thames in October Tecumseh fell, a heavy blow to Indigenous unity.
 ## 이야기: 로라 세코드와 비버댐|Laura Secord and Beaver Dams
-1813년 6월 로라 세코드는 집에 머물던 미국 장교들의 공격 계획을 알게 됐어요. 그녀는 미국 순찰을 피해 늪과 숲길로 30km 넘게 걸어 영국 장교 피츠기번에게 알렸어요. 이틀 뒤 비버댐에서 모호크 등 원주민 전사들이 매복해 미국군 수백 명의 항복을 받아 냈어요. 세코드의 공은 수십 년 뒤에야 제대로 알려졌어요.
-In June 1813 Laura Secord learned of an American plan and walked over 30 km through swamp and bush to warn Lieutenant FitzGibbon. Soon Mohawk and other warriors ambushed the force at Beaver Dams and it surrendered. Her role was recognized only decades later.
+1813년 6월 로라 세코드는 집에 머물던 미국 장교들의 공격 계획을 알게 됐어요. 그녀는 미국 순찰을 피해 늪과 숲길로 30km 안팎(기록마다 달라요)을 걸어 영국 장교 피츠기번에게 알렸어요. 이틀 뒤 비버댐에서 모호크 등 원주민 전사들이 매복해 미국군 수백 명의 항복을 받아 냈어요. 세코드의 공은 수십 년 뒤에야 제대로 알려졌어요.
+In June 1813 Laura Secord learned of an American plan and walked a long route through swamp and bush (often given as about 30 km) to warn Lieutenant FitzGibbon. Soon Mohawk and other warriors ambushed the force at Beaver Dams and it surrendered. Her role was recognized only decades later.
 ## 전개: 샤토게, 런디스 레인, 워싱턴|Châteauguay, Lundy’s Lane and Washington
 1813년 10월 샤토게에서는 드 살라베리가 이끄는 프랑스계 부대와 원주민이 몇 배나 되는 미국군의 몬트리올 진격을 막았어요. 1814년 7월 런디스 레인에서는 밤까지 이어진 가장 치열한 전투가 벌어졌어요. 그해 8월 영국군은 워싱턴으로 들어가 대통령 관저와 의사당을 불태웠어요. 요크 방화에 대한 보복이라는 말도 있었어요.
 At Châteauguay in 1813 de Salaberry’s French Canadians and Indigenous allies stopped a much larger force bound for Montreal. Lundy’s Lane in July 1814 was a bloody night battle. In August British troops burned the White House and Capitol.

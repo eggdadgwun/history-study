@@ -196,7 +196,7 @@ Compare ideas of government from the New Deal to Reagan.`,
 법적 분리는 사라졌고 여성과 소수자의 참여가 늘었지만 소득, 주거, 교도소 수감률의 격차는 커요. 2020년 조지 플로이드의 죽음 뒤 전 세계에서 시위가 일었어요.
 Legal segregation ended and participation widened, yet gaps in income, housing and incarceration persist; George Floyd’s death in 2020 sparked global protests.
 ## 캐나다와의 관계|With Canada
-세계에서 가장 긴 비무장에 가까운 국경을 나누고 교역이 매우 커요. 베트남 전쟁 불참, 2003년 이라크 전쟁 불참처럼 캐나다가 다른 길을 택한 때도 있어요. 트뤼도 총리는 코끼리 옆에서 자는 것에 비유했어요.
+세계에서 가장 긴 국경을 나누고 교역이 매우 커요. 베트남 전쟁 불참, 2003년 이라크 전쟁 불참처럼 캐나다가 다른 길을 택한 때도 있어요. 트뤼도 총리는 코끼리 옆에서 자는 것에 비유했어요.
 The neighbours share a long border and huge trade, though Canada stayed out of Vietnam and Iraq; Pierre Trudeau likened it to sleeping beside an elephant.
 ## 역사를 보는 눈|Reading the period
 가까운 과거는 자료가 많고 견해가 첨예해요. 출처의 관점을 확인하고 사실과 평가를 구분하세요.

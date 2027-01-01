@@ -7,8 +7,8 @@ H.deep('g12w1', [
 명나라는 인구와 생산에서 앞섰고, 오스만은 동지중해를, 인도양에는 아랍·인도·중국 상인의 교역망이 있었어요. 포르투갈과 스페인은 이 부유한 아시아 시장에 직접 닿고 싶었어요.
 Ming China led in people and output, the Ottomans held the eastern Mediterranean and Asian merchants ran the Indian Ocean; Portugal and Spain sought direct access to that wealth.
 ## 포르투갈의 길|The Portuguese route
-항해 왕자 엔히크의 후원 아래 아프리카 해안을 따라 내려갔고, 1488년 디아스가 남단을 돌았어요. 1498년 바스쿠 다 가마는 아랍인 길잡이의 도움으로 인도에 닿았어요. 포르투갈은 대포를 앞세워 항구를 빼앗고 통행증을 강요했어요.
-Backed by Prince Henry’s ventures they pushed down Africa; Dias rounded the cape in 1488 and da Gama, with a local pilot, reached India in 1498, then used cannon to control ports.
+항해 왕자 엔히크의 후원 아래 아프리카 해안을 따라 내려갔고, 1488년 디아스가 남단을 돌았어요. 1498년 바스쿠 다 가마는 인도양을 아는 현지 길잡이(구자라트 출신으로 보는 견해가 많아요)의 도움으로 인도에 닿았어요. 포르투갈은 대포를 앞세워 항구를 빼앗고 통행증을 강요했어요.
+Backed by Prince Henry’s ventures they pushed down Africa; Dias rounded the cape in 1488 and da Gama, with a local pilot (often identified as Gujarati), reached India in 1498, then used cannon to control ports.
 ## 스페인의 길|The Spanish route
 1492년 콜럼버스는 아시아에 가려다 카리브해에 닿았어요. 1519~1522년 마젤란 함대는 세계 일주를 했지만 마젤란은 필리핀에서 숨지고 소수만 돌아왔어요.
 Columbus reached the Caribbean in 1492; Magellan’s expedition circled the globe, though he died in the Philippines and few returned.
@@ -208,10 +208,10 @@ Tie connection, empire, revolution, war and cooperation into one account from 14
 
 H.deep('g12c1', [
 `## 땅과 사람|Land and peoples
-지금의 캐나다에는 50개가 넘는 원주민 언어가 있었어요(지금도 많이 쓰여요). 나라마다 정치, 경제, 신앙이 달랐고 넓은 교역망으로 흑요석과 조개, 구리가 먼 곳까지 오갔어요.
-Dozens of Indigenous languages, distinct polities and beliefs, and long trade networks moved obsidian, shell and copper.
+지금의 캐나다에는 수십 가지 원주민 언어가 있었어요. 지금도 70개가 넘는 언어가 보고되지만 많은 언어가 사라질 위기에 있어요. 나라마다 정치, 경제, 신앙이 달랐고 넓은 교역망으로 흑요석과 조개, 구리가 먼 곳까지 오갔어요.
+Dozens of Indigenous languages (over 70 are still reported, many of them endangered), distinct polities and beliefs, and long trade networks moved obsidian, shell and copper.
 ## 사회의 예|Examples
-태평양 연안의 하이다·트링깃은 큰 삼나무 집과 토템 폴을 만들었고, 평원의 블랙풋은 버펄로 몰이터(head-smashed-in)를 썼어요. 웬다트는 긴 집과 옥수수·콩·호박 농사를, 이누이트는 카약과 개썰매를 발전시켰어요.
+태평양 연안의 하이다·트링깃은 큰 삼나무 집과 토템 폴을 만들었고, 평원의 블랙풋은 버펄로를 절벽으로 모는 사냥터(헤드-스매시드-인 등)를 썼어요. 웬다트는 긴 집과 옥수수·콩·호박 농사를, 이누이트는 카약과 개썰매를 발전시켰어요.
 Haida and Tlingit built cedar houses and poles, Blackfoot used buffalo jumps, the Wendat farmed the Three Sisters from longhouses, and Inuit developed kayaks and dog sleds.
 ## 지식과 통치|Knowledge and governance
 장로들은 계절, 동식물, 약초의 지식을 전했어요. 하우데노사우니의 "위대한 평화의 법"에서는 씨족 어머니가 추장을 고르고 물러나게 할 수 있었어요.
@@ -376,7 +376,7 @@ State support and argument made the symbols.`,
 1962년 출신 차별 규정이 줄고 1967년 점수제가 도입됐어요. 1979~80년 베트남 등 인도차이나 난민 약 6만 명을 받았고, 민간 후원 제도가 큰 역할을 했어요. 1986년 유엔은 캐나다 국민에게 난센상을 주었어요.
 Race-based rules receded and points came in 1967; about 60,000 Indochinese refugees arrived in 1979–80 through private sponsorship, earning the Nansen Medal in 1986.
 ## 정책의 발전|Policy
-이중 언어·이중 문화 위원회에서 우크라이나계 등이 "우리도 있다"고 주장해 1971년 "두 언어 틀 안의 다문화주의"가 나왔어요. 1988년 법과 2022년의 반인종차별 노력으로 이어졌어요.
+이중 언어·이중 문화 위원회에서 우크라이나계 등이 "우리도 있다"고 주장해 1971년 "두 언어 틀 안의 다문화주의"가 나왔어요. 1988년 다문화주의법과 2019년부터의 반인종차별 전략으로 이어졌어요.
 Other groups pressed the B and B Commission, leading to multiculturalism within a bilingual framework in 1971 and the 1988 Act.
 ## 비판|Critiques
 "음식과 축제에 그친다", "분리를 키운다", "원주민과 퀘벡의 지위를 흐린다"는 비판이 있고, 평등과 소속감을 높였다는 평가도 있어요.

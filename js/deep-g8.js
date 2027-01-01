@@ -121,8 +121,8 @@ The West exported wheat and bought eastern manufactures; elevators and rail town
 밀 수출은 나라를 부유하게 했지만 국제 가격과 날씨에 크게 의존하게 만들었어요. 원주민의 땅은 더 줄었고 보호 구역 땅 일부가 "남는 땅"이라며 팔리기도 했어요.
 Wheat brought wealth and dependence on prices and weather, while Indigenous reserve land was further reduced through pressured surrenders.`,
 `## 누구를 원했나|Who was wanted
-정부는 영국, 미국, 북유럽 사람을 가장 반겼고, 우크라이나·폴란드 농민과 두호보르, 메노파 같은 종교 공동체도 받아들였어요. 아시아계와 흑인은 거의 반기지 않았어요. 1911년에는 흑인 이민을 막으려는 명령안까지 나왔고, 미국에서 온 흑인 농민은 국경에서 까다로운 검사를 받았어요.
-Officials preferred Britons, Americans and northern Europeans, accepted Ukrainians, Poles, Doukhobors and Mennonites, and discouraged Asian and Black people; in 1911 an order to bar Black immigrants was drafted.
+정부는 영국, 미국, 북유럽 사람을 가장 반겼고, 우크라이나·폴란드 농민과 두호보르, 메노파 같은 종교 공동체도 받아들였어요. 아시아계와 흑인은 거의 반기지 않았어요. 1911년 8월에는 흑인 이민을 1년 동안 금지하는 명령을 내각이 승인했다가 시행하지 않은 채 10월에 취소했고, 미국에서 온 흑인 농민은 국경에서 까다로운 검사를 받았어요.
+Officials preferred Britons, Americans and northern Europeans, accepted Ukrainians, Poles, Doukhobors and Mennonites, and discouraged Asian and Black people; in August 1911 cabinet approved a one-year ban on Black immigrants, never enforced it and repealed it in October.
 ## 차별의 제도|Rules of exclusion
 중국인 인두세는 1900년 100달러, 1903년 500달러(노동자 2년 임금에 가까움)로 올랐어요. 1908년에는 일본 이민자 수를 제한하는 협정을 맺고, "연속 항해" 규정으로 인도에서의 이민을 사실상 막았어요. 1914년 고마가타 마루호의 승객 376명은 밴쿠버 항에서 두 달을 갇혀 있다가 대부분 돌려보내졌어요. 2016년 총리가 의회에서 사과했어요.
 The Chinese head tax rose to $100 (1900) and $500 (1903). A 1908 agreement limited Japanese arrivals, and the continuous journey rule all but stopped Indians. In 1914 most of 376 passengers on the Komagata Maru were turned back after two months; Parliament heard an apology in 2016.

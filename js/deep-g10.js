@@ -97,8 +97,8 @@ The Depression produced the CCF, Social Credit and Union Nationale, along with t
 1940년 실업 보험, 1945년 가족 수당이 시작됐어요. 1943년 "마시 보고서"는 태어나서 죽을 때까지의 사회 보장을 제안했어요. 전쟁 때 정부가 큰일을 해낸 경험이 "평화 때도 할 수 있다"는 자신감이 됐어요.
 Unemployment insurance (1940) and family allowances (1945) followed, and the 1943 Marsh Report proposed cradle-to-grave security, encouraged by wartime government capacity.
 ## 기억할 책임|Remembering responsibly
-홀로코스트로 약 600만 명의 유대인이 살해됐어요. 캐나다는 난민에게 문을 거의 닫았고, 1945년 캐나다군은 베르겐-벨젠 수용소 해방 현장에서 참상을 목격했어요. 과거의 침묵을 돌아보는 것도 역사의 일이에요.
-Some six million Jews were murdered in the Holocaust; Canada admitted very few refugees, and Canadians saw the horrors at Bergen-Belsen in 1945.
+홀로코스트로 약 600만 명의 유대인이 살해됐어요. 캐나다는 난민에게 문을 거의 닫았고, 1945년 영국군이 해방한 베르겐-벨젠 수용소에 간 캐나다 군인과 의료진은 참상을 목격하고 생존자를 도왔어요. 과거의 침묵을 돌아보는 것도 역사의 일이에요.
+Some six million Jews were murdered in the Holocaust; Canada admitted very few refugees, and Canadians who reached Bergen-Belsen after British forces freed it in 1945 saw the horrors and aided survivors.
 ## 원인과 결과|Causes and effects
 위기는 정부의 역할을 넓혔고, 그 결과가 전후 번영과 사회 안전망으로 이어졌어요.
 Crisis enlarged government’s role and led to postwar security.`
