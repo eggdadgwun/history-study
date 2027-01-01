@@ -302,6 +302,8 @@ def background(spec, seed):
 def _p(**k):
     return k
 ROLES = {
+    'maliking': _p(skin=3, hair='#1c1410', coat='#e8b23a', wear='dress', hat='crown', beard='#1c1410'),
+    'joking': _p(skin=1, hair='#201820', coat='#b83232', wear='dress', hat='top', hatcol='#1f1a28', belt='#ffd166'),
     'man': _p(coat='#3f7fd8'), 'woman': _p(coat='#c94a70', wear='dress', style='long', hair='#6b3b27'), 'lady': _p(coat='#6a4c93', wear='dress', style='long', hat='bonnet'),
     'gent': _p(coat='#37507f', hat='top', belt=None), 'wig': _p(coat='#7a3b69', hat='wig'), 'worker': _p(coat='#7a8f5a', hat='kerchief', hatcol='#6a6f99', apron=True),
     'farmer': _p(coat='#b5653b', hat='brim'), 'child': _p(coat='#ff8a65', size=.66), 'girl': _p(coat='#35a58f', wear='dress', style='braids', hair='#a8602f', size=.66),
