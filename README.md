@@ -1,0 +1,36 @@
+# OntaLab · 역사 스터디 (History Study)
+
+온타리오(OCDSB) 교육과정의 역사 과목을 **이야기로** 배우는 웹앱 (한국어/English)
+
+웹주소: https://eggdadgwun.github.io/history-study/
+
+## 학년과 과목
+| 학년 | 과목 | 단원 |
+|---|---|---|
+| 7 | History 7: 누벨프랑스와 영국령 북아메리카 (1713–1850) | 4 |
+| 8 | History 8: 캐나다의 탄생과 변화 (1850–1914) | 4 |
+| 10 | CHC2D 1차 대전 이후 캐나다사 | 4 |
+| 11 | CHA3U 미국사, CHW3M 15세기까지의 세계사 | 8 |
+| 12 | CHY4U 15세기 이후 세계사, CHI4U 캐나다: 정체성과 문화 | 8 |
+
+9학년은 필수 역사 과목이 없어(지리) 넣지 않았습니다. 11·12학년 과목은 선택이며 학교마다 다르니 확인하세요.
+단원 구성은 온타리오 교육과정의 시대 구분을 따라 이 앱에서 새로 나눈 것이며, OCDSB나 교육부의 공식 자료가 아닙니다.
+
+## 기능
+- 단원마다 이야기 3편(읽어 주기 지원), 연표, 핵심 정리, 퀴즈 5문제, 생각 쓰기
+- 학년 종합 시험, 오답노트, 학습 기록 (학생 3명)
+- 기록은 **그 브라우저에만** 저장
+
+## 실행
+`index.html` 을 브라우저로 열면 됩니다. 설치나 빌드가 없습니다.
+
+## 버전 관리
+배포할 때 `js/version.js` 의 숫자를 올리고 `CHANGELOG.md` 를 갱신하세요.
+
+## 테스트
+```bash
+node tests/test.mjs
+```
+
+---
+**English:** Static bilingual history study app following the periods of the Ontario curriculum (Grades 7, 8, 10, 11, 12). Not an official board or ministry resource.
