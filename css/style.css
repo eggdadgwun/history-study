@@ -211,3 +211,4 @@ p.big{font-size:1.12em;font-weight:800}
 .book figure img.art{width:100%;height:auto;aspect-ratio:3/2;max-height:none}
 .book .tale{margin:18px 0;padding:2px 14px 6px;background:#fff8ec;border-radius:14px}
 .book .tale h4{margin:14px 0 4px}
+#voice { max-width: 55%; vertical-align: middle; }

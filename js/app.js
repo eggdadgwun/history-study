@@ -19,7 +19,7 @@
   const parts = u => u.book ? u.book.lessons.length : u.stories.length;
   const done = u => me().read[(u.book ? 'b:' : '') + u.id] || [];
   const progress = u => { const r = done(u).length / parts(u); return Math.round(r * 50 + ((me().best[u.id] || 0) / 100) * 50); };
-  const hush = () => { if (window.speechSynthesis) window.speechSynthesis.cancel(); };
+  const hush = () => HS.tts.stop();
   const hero = msg => '<section class="hero"><img class="pal" src="img/logo.svg" alt=""><div><div class="bubble">' + msg + '</div><div class="chips"><span>⭐ Lv.' + (Math.floor(me().xp / 200) + 1) + '</span><span>✨ ' + me().xp + ' XP</span><span>📅 ' + Object.keys(me().days).length + T('일 공부', ' study days') + '</span></div></div></section>';
   const gradeTabs = () => '<div class="tabs">' + GRADES.map(g => '<button data-grade="' + g + '" class="' + (g === db.grade ? 'on' : '') + '">' + T(g + '학년', 'Grade ' + g) + '</button>').join('') + '</div>';
   const onGrade = again => app.querySelectorAll('[data-grade]').forEach(b => b.onclick = () => { db.grade = Number(b.dataset.grade); save(); again(); });
@@ -96,11 +96,8 @@
         box.open = false;
       });
       body.querySelectorAll('[data-say]').forEach(b => b.onclick = () => {
-        if (!window.speechSynthesis) return alert(T('이 브라우저는 읽어 주기를 지원하지 않아요.', 'Read aloud is not supported in this browser.'));
-        if (window.speechSynthesis.speaking) return hush();
-        const s = u.stories[Number(b.dataset.say)], v = new SpeechSynthesisUtterance(P([s[0] + '. ' + s[2], s[1] + '. ' + s[3]]).replace(/■ /g, ''));
-        v.lang = db.lang === 'en' ? 'en-CA' : 'ko-KR';
-        window.speechSynthesis.speak(v);
+        const s = u.stories[Number(b.dataset.say)];
+        HS.tts.play(P([s[0] + '. ' + s[2], s[1] + '. ' + s[3]]), db.lang === 'en', b);
       });
     }
   }
@@ -109,20 +106,15 @@
     const en = db.lang === 'en' ? 1 : 0, b = u.book, key = 'b:' + u.id, go = n => '#/unit/' + u.id + '/story/' + (n + 1);
     body.innerHTML = (i === 0 ? '<div class="card book">' + (HS.scenesOf(u, 0).length ? HS.artFigure(HS.scenesOf(u, 0)[0], en) : HS.figure(b.cover, b.coverCap[en])) + '<p class="big">❓ ' + esc(b.question[en]) + '</p><h3>🎯 ' + T('학습 목표', 'Learning goals') + '</h3><ul>' + b.goals.map(g => '<li>' + esc(g[en]) + '</li>').join('') + '</ul></div>' : '') +
       '<div class="lessons">' + b.lessons.map((l, n) => '<a href="' + go(n) + '" class="' + (n === i ? 'on' : '') + '"><b>' + (n + 1) + (done(u).includes(n) ? ' ✅' : '') + '</b>' + esc(l.title[en]) + '</a>').join('') + '</div>' +
-      '<article class="card book" id="lesson"><h2>' + (i + 1) + '. ' + esc(b.lessons[i].title[en]) + '</h2><button id="say">🔊 ' + T('읽어 주기', 'Read aloud') + '</button>' + HS.lesson(u, i, en) +
+      '<article class="card book" id="lesson"><h2>' + (i + 1) + '. ' + esc(b.lessons[i].title[en]) + '</h2><button id="say">🔊 ' + T('읽어 주기', 'Read aloud') + '</button> <select id="voice" aria-label="' + T('읽어 주는 목소리', 'Reading voice') + '" hidden></select>' + HS.lesson(u, i, en) +
       '<button class="primary wide" id="read">' + T('다 읽었어요 +10', 'I read it +10') + (i + 1 < b.lessons.length ? T(' → 다음 과', ' → next lesson') : T(' → 퀴즈 풀기', ' → quiz')) + '</button></article>';
     body.querySelector('#read').onclick = () => {
       const r = me().read[key] || (me().read[key] = []);
       if (!r.includes(i)) { r.push(i); gain(10); save(); }
       location.hash = i + 1 < b.lessons.length ? go(i + 1) : '#/unit/' + u.id + '/quiz';
     };
-    body.querySelector('#say').onclick = () => {
-      if (!window.speechSynthesis) return alert(T('이 브라우저는 읽어 주기를 지원하지 않아요.', 'Read aloud is not supported in this browser.'));
-      if (window.speechSynthesis.speaking) return hush();
-      const v = new SpeechSynthesisUtterance(HS.lessonText(u, i, en));
-      v.lang = en ? 'en-CA' : 'ko-KR';
-      window.speechSynthesis.speak(v);
-    };
+    body.querySelector('#say').onclick = e => HS.tts.play(HS.lessonText(u, i, en), !!en, e.currentTarget);
+    HS.tts.picker(body.querySelector('#voice'), !!en);
   }
 
   /* 문제 한 개씩 풀기. finish(점수%) 는 끝났을 때 한 번 호출 */
