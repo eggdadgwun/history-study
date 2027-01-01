@@ -107,7 +107,7 @@
 
   function lessonPage(u, body, i) {
     const en = db.lang === 'en' ? 1 : 0, b = u.book, key = 'b:' + u.id, go = n => '#/unit/' + u.id + '/story/' + (n + 1);
-    body.innerHTML = (i === 0 ? '<div class="card book">' + (HS.scenesOf(u, 0).length ? HS.aiFigure(HS.scenesOf(u, 0)[0], en) : HS.figure(b.cover, b.coverCap[en])) + '<p class="big">❓ ' + esc(b.question[en]) + '</p><h3>🎯 ' + T('학습 목표', 'Learning goals') + '</h3><ul>' + b.goals.map(g => '<li>' + esc(g[en]) + '</li>').join('') + '</ul></div>' : '') +
+    body.innerHTML = (i === 0 ? '<div class="card book">' + (HS.scenesOf(u, 0).length ? HS.artFigure(HS.scenesOf(u, 0)[0], en) : HS.figure(b.cover, b.coverCap[en])) + '<p class="big">❓ ' + esc(b.question[en]) + '</p><h3>🎯 ' + T('학습 목표', 'Learning goals') + '</h3><ul>' + b.goals.map(g => '<li>' + esc(g[en]) + '</li>').join('') + '</ul></div>' : '') +
       '<div class="lessons">' + b.lessons.map((l, n) => '<a href="' + go(n) + '" class="' + (n === i ? 'on' : '') + '"><b>' + (n + 1) + (done(u).includes(n) ? ' ✅' : '') + '</b>' + esc(l.title[en]) + '</a>').join('') + '</div>' +
       '<article class="card book" id="lesson"><h2>' + (i + 1) + '. ' + esc(b.lessons[i].title[en]) + '</h2><button id="say">🔊 ' + T('읽어 주기', 'Read aloud') + '</button>' + HS.lesson(u, i, en) +
       '<button class="primary wide" id="read">' + T('다 읽었어요 +10', 'I read it +10') + (i + 1 < b.lessons.length ? T(' → 다음 과', ' → next lesson') : T(' → 퀴즈 풀기', ' → quiz')) + '</button></article>';

@@ -24,9 +24,9 @@ const BLOCK = {
   pyramid: (b, en) => '<div class="pyramid">' + b[1].map((s, i) => '<div style="width:' + (46 + i * 13) + '%">' + esc(s[en]) + '</div>').join('') + '</div>'
 };
 
-/* AI 그림: 파일이 만들어진 장면만 보여 줍니다 */
-H.scenesOf = (u, i) => ((globalThis.SCENES[u.id] || [])[i] || []).map((s, n) => ({ key: u.id + '-' + (i + 1) + '-' + (n + 1), ko: s[0], en: s[1] })).filter(s => H.ai.includes(s.key));
-H.aiFigure = (s, en) => '<figure><img src="img/ai/' + s.key + '.jpg" class="ai" loading="lazy" alt="' + esc(en ? s.en : s.ko) + '"><figcaption>' + esc(en ? s.en : s.ko) + '<small>✨ ' + (en ? 'AI-generated illustration, not a historical source' : 'AI 생성 그림 (당시 자료가 아니에요)') + '</small></figcaption></figure>';
+/* 장면 그림: img/art/<단원>-<과>-<번호>.svg */
+H.scenesOf = (u, i) => ((globalThis.SCENES[u.id] || [])[i] || []).map((s, n) => ({ key: u.id + '-' + (i + 1) + '-' + (n + 1), ko: s[0], en: s[1] }));
+H.artFigure = (s, en) => '<figure><img src="img/art/' + s.key + '.svg" class="art" width="1200" height="800" loading="lazy" alt="' + esc(en ? s.en : s.ko) + '"><figcaption>' + esc(en ? s.en : s.ko) + '<small>🎨 ' + (en ? 'Imagined illustration, not a historical source' : '상상해 그린 그림 (당시 자료가 아니에요)') + '</small></figcaption></figure>';
 
 /* 한 과(lesson)의 본문 */
 H.lesson = (u, i, en) => {
@@ -34,11 +34,9 @@ H.lesson = (u, i, en) => {
   const scenes = H.scenesOf(u, i), queue = scenes.slice(1);
   const body = l.blocks.map(b => {
     const html = BLOCK[b[0]](b, en);
-    if (!scenes.length) return html;
-    if (b[0] === 'img' || b[0] === 'pair') return '<details class="check"><summary>📜 ' + ['당시 자료·지도 보기', 'See period sources and maps'][en] + '</summary>' + html + '</details>';
-    return b[0] === 'h' && queue.length ? H.aiFigure(queue.shift(), en) + html : html;
+    return b[0] === 'h' && queue.length ? H.artFigure(queue.shift(), en) + html : html;
   }).join('');
-  return (scenes.length ? H.aiFigure(scenes[0], en) : '') + body + queue.map(s => H.aiFigure(s, en)).join('') +
+  return (scenes.length ? H.artFigure(scenes[0], en) : '') + body + queue.map(s => H.artFigure(s, en)).join('') +
     '<h3>✅ ' + ['확인 문제', 'Check yourself'][en] + '</h3>' + l.check.map(c => '<details class="check"><summary>' + esc(c[en]) + '</summary><p>' + esc(c[2 + en]) + '</p></details>').join('');
 };
 H.lessonText = (u, i, en) => [u.book.lessons[i].title[en]].concat(u.book.lessons[i].blocks.filter(b => b[0] === 'p' || b[0] === 'h').map(b => b[1 + en])).join('. ');
