@@ -230,3 +230,8 @@ p.big{font-size:1.12em;font-weight:800}
 .mmb li span,.mmb li button{display:block;width:100%;background:var(--t);border:2px solid var(--t);border-radius:12px;padding:6px 12px;text-align:left;box-shadow:none}
 .mmb li button{background:#fff;border:2px dashed var(--c);color:var(--muted);min-height:44px}.mmb li button.show{background:var(--t);border-style:solid;border-color:var(--t);color:var(--ink)}
 @media(max-width:600px){.mmb{grid-template-columns:minmax(0,1fr);padding-left:24px}.mmb::before{left:6px}.mmb:last-child::before{bottom:auto;height:60px}.mmc::before{top:40px;width:15px}.mmc::after{display:none}.mmb ul{padding:4px 0 0 28px}.mmb li:first-child::after{top:-8px}}
+
+/* AI 채점 */
+.ai{margin:12px 0 0;font-family:system-ui,"Malgun Gothic",sans-serif}.ai .btn{display:inline-block}.ai small{display:block;color:var(--muted);margin-top:8px;line-height:1.6}
+.ai [data-aimsg]:not(:empty){background:var(--good);color:var(--ink);border-radius:12px;padding:8px 12px;margin-top:8px}
+@media print{.ai{display:none!important}}

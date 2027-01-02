@@ -8,7 +8,7 @@ for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) {
   new Function(code); // 문법 검사
   if (!/js\/(version|app|update)\.js/.test(src)) (0, eval)(code);
 }
-const { units, question, paper, pics, picture, images, lesson, summary, maps, mindmap } = globalThis.HS;
+const { units, question, paper, pics, picture, images, lesson, summary, maps, mindmap, markPrompt, thinkPrompt } = globalThis.HS;
 assert.equal(units.length, 28);
 assert.deepEqual([...new Set(units.map(u => u.grade))].sort((a, b) => a - b), [7, 8, 10, 11, 12]);
 assert.equal(new Set(units.map(u => u.id)).size, units.length, '단원 id 중복');
@@ -29,6 +29,15 @@ for (const u of units) {
   for (const en of [0, 1]) for (const hide of [false, true]) assert.ok(!/undefined|NaN/.test(mindmap(u, en, hide)), u.id + ' 마인드맵 화면');
   assert.equal(u.written.length, 2, u.id);
   for (const w of u.written) assert.ok(w.length === 6 && w.every(filled) && w[2].split(';').length === 3 && w[3].split(';').length === 3, u.id + ' written ' + w[0]);
+  for (const en of [0, 1]) {
+    for (const w of u.written) {
+      const text = markPrompt(u, w, '내 답 <b>&', en);
+      for (const s of [w[en], ...w[2 + en].split(';').map(p => p.trim()), w[4 + en], '내 답 <b>&']) assert.ok(text.includes(s), u.id + ' AI 채점 글: ' + s);
+      assert.ok(!/undefined|NaN/.test(text), u.id + ' AI 채점 글');
+    }
+    const text = thinkPrompt(u, '내 생각', en);
+    assert.ok(text.includes(u.think[en]) && text.includes('내 생각') && !/undefined|NaN/.test(text), u.id + ' AI 의견 글');
+  }
   if (u.book) {
     for (const en of [0, 1]) {
       u.book.lessons.forEach((_, i) => assert.ok(!/undefined|NaN/.test(lesson(u, i, en)), u.id + ' 본문 ' + i));

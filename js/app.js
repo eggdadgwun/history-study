@@ -87,10 +87,11 @@
     } else if (tab === 'quiz') {
       play(body, u.quiz.map((_, i) => HS.question(u, i, db.lang)), score => { me().best[u.id] = Math.max(me().best[u.id] || 0, score); }, () => unitPage(id, tab));
     } else if (tab === 'think') {
-      body.innerHTML = '<div class="card"><p class="q">' + esc(P(u.think)) + '</p><textarea id="note" rows="8" aria-label="' + T('내 생각', 'My answer') + '" placeholder="' + T('정답은 없어요. 네 생각과 이유를 적어 보세요.', 'No single right answer. Write what you think and why.') + '"></textarea><p class="muted small">' + T('자동으로 이 브라우저에만 저장돼요.', 'Saved automatically, in this browser only.') + '</p></div>';
+      body.innerHTML = '<div class="card"><p class="q">' + esc(P(u.think)) + '</p><textarea id="note" rows="8" aria-label="' + T('내 생각', 'My answer') + '" placeholder="' + T('정답은 없어요. 네 생각과 이유를 적어 보세요.', 'No single right answer. Write what you think and why.') + '"></textarea><p class="muted small">' + T('자동으로 이 브라우저에만 저장돼요.', 'Saved automatically, in this browser only.') + '</p>' + HS.aiButton(db.lang === 'en' ? 1 : 0, T('AI에게 의견 받기', 'Get AI feedback')) + '</div>';
       const note = document.getElementById('note');
       note.value = me().notes[u.id] || '';
       note.oninput = () => { me().notes[u.id] = note.value; save(); };
+      HS.aiBind(body, db.lang === 'en' ? 1 : 0, () => note.value, mine => HS.thinkPrompt(u, mine, db.lang === 'en' ? 1 : 0), T('의견을 보고 글을 고쳐 보세요.', 'Then use the feedback to improve your writing.'));
     } else {
       const read = me().read[u.id] || [];
       body.innerHTML = u.stories.map((s, i) => '<details class="card story"><summary><span class="num">' + (i + 1) + '</span>' + esc(s[db.lang === 'en' ? 1 : 0]) + (read.includes(i) ? ' ✅' : '') + '</summary>' +
@@ -192,7 +193,7 @@
       paper.ordering.map((o, n) => '<div class="pq ord"><p class="stem">' + (qs.length + n + 1) + '. ' + esc(P(o.unit.title)) + '</p>' + o.items.map((t, k) => '<label><select data-o="' + n + '-' + k + '"><option value="">–</option>' + o.items.map((_, v) => '<option' + (sheet.ord[n + '-' + k] === String(v + 1) ? ' selected' : '') + '>' + (v + 1) + '</option>').join('') + '</select> <span>' + esc(o.unit.timeline[t][1 + en]) + '</span></label>' + (sheet.done ? '<div class="ans">' + (Number(sheet.ord[n + '-' + k]) === o.sorted.indexOf(t) + 1 ? '⭕ ' : '❌ ') + (o.sorted.indexOf(t) + 1) + ' (' + esc(o.unit.timeline[t][0]) + ')</div>' : '')).join('') + '</div>').join('') +
       '<div class="part">C. ' + T('서술형', 'Written answers') + ' ' + mark(full[2]) + '</div><p class="dir">' + T('근거를 들어 문장으로 쓰세요. 채점 뒤에 기준을 보고 스스로 점수를 매겨요.', 'Answer in sentences with evidence. After submitting, score yourself with the checklist.') + '</p>' +
       paper.written.map(([u, w], n) => '<div class="pq"><p class="stem">' + (qs.length + paper.ordering.length + n + 1) + '. ' + esc(w[en]) + ' ' + mark(6) + '</p><textarea data-w="' + n + '" rows="6" aria-label="' + T('답', 'Answer') + '">' + esc(sheet.wr[n] || '') + '</textarea>' +
-        (sheet.done ? '<div class="ans"><b>' + T('내 답에 들어 있으면 표시하세요 (각 2점)', 'Tick what your answer includes (2 marks each)') + '</b>' + w[2 + en].split(';').map((pt, k) => '<label class="pt"><input type="checkbox" data-c="' + n + '-' + k + '"' + (sheet.ck[n + '-' + k] ? ' checked' : '') + '><span>' + esc(pt) + '</span></label>').join('') + '<small>' + T('모범 답안', 'Sample answer') + '</small>' + esc(w[4 + en]) + '</div>' : '') + '</div>').join('') +
+        (sheet.done ? '<div class="ans"><b>' + T('내 답에 들어 있으면 표시하세요 (각 2점)', 'Tick what your answer includes (2 marks each)') + '</b>' + w[2 + en].split(';').map((pt, k) => '<label class="pt"><input type="checkbox" data-c="' + n + '-' + k + '"' + (sheet.ck[n + '-' + k] ? ' checked' : '') + '><span>' + esc(pt) + '</span></label>').join('') + '<small>' + T('모범 답안', 'Sample answer') + '</small>' + esc(w[4 + en]) + '</div><div data-mark="' + n + '">' + HS.aiButton(en, T('AI에게 채점 받기', 'Get AI marking')) + '</div>' : '') + '</div>').join('') +
       '<p class="end">— ' + T('끝', 'End') + ' —</p></div><div class="actions">' + (sheet.done ? '<button id="redo">' + T('다시 풀기', 'Start again') + '</button>' : '<p id="warn" class="muted" aria-live="polite"></p><button class="primary wide" id="submit">' + T('제출하고 채점하기', 'Submit and mark') + '</button>') + '</div>';
 
     const score = () => {
@@ -217,6 +218,10 @@
     app.querySelectorAll('[data-o]').forEach(el => { el.disabled = sheet.done; el.onchange = () => { sheet.ord[el.dataset.o] = el.value; }; });
     app.querySelectorAll('[data-w]').forEach(el => el.oninput = () => { sheet.wr[el.dataset.w] = el.value; });
     app.querySelectorAll('[data-c]').forEach(el => el.onchange = () => { sheet.ck[el.dataset.c] = el.checked; result(); });
+    app.querySelectorAll('[data-mark]').forEach(el => {
+      const n = el.dataset.mark, [u, w] = paper.written[n];
+      HS.aiBind(el, en, () => sheet.wr[n] || '', mine => HS.markPrompt(u, w, mine, en), T('결과를 보고 위의 기준에 표시하세요.', 'Then tick the criteria above using the result.'));
+    });
     if (sheet.done) app.querySelector('#redo').onclick = () => { sheet = null; exam(type, id, round); window.scrollTo(0, 0); };
     else app.querySelector('#submit').onclick = () => {
       const blank = qs.filter((_, n) => sheet.mc[n] === undefined).length;
