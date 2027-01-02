@@ -77,6 +77,11 @@ for (const u of units) {
     }
   });
 }
+/* 앱 안 AI 채점: 저장소에 키가 없어야 하고, 연결은 Anthropic API 로만 */
+for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) assert.ok(!/sk-ant-[a-z]+\d+-\w/.test(readFileSync(new URL(src, root), 'utf8')), src + ' 에 API 키');
+assert.match(html, /connect-src 'self' https:\/\/raw\.githubusercontent\.com\/eggdadgwun\/history-study\/ https:\/\/api\.anthropic\.com\/v1\/"/);
+for (const en of [0, 1]) assert.ok(['knowledge', 'overall', 'point1', 'improve'].every(k => markPrompt(units[0], units[0].written[0], 'x', en, true).includes(k)), 'AI 채점 칸');
+
 /* 서술형 1차 채점 */
 assert.equal(Object.keys(markRules).length, units.length * 2, '채점 규칙 수');
 let sampleHit = 0;

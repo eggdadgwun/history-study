@@ -1,2 +1,2 @@
 /* 앱 버전. 배포할 때 이 숫자를 올리면 업데이트 버튼이 뜹니다. */
-window.APP_VERSION = '1.19.0';
+window.APP_VERSION = '1.20.0';
