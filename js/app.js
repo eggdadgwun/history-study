@@ -173,14 +173,16 @@
       location.hash = '#/exam/' + type + '/' + id + '/' + r;
     });
   }
-  const examLine = e => '<p>' + esc(e.date) + (e.name ? ' · ' + esc(P(e.name)) : '') + ' · <b>' + e.score + '%</b> (' + T('수준 ', 'Level ') + HS.level(e.score) + ')</p>';
+  const examLine = e => '<p>' + esc(e.date) + (e.name ? ' · ' + esc(P(e.name)) : '') + ' · <b>' + e.score + '%</b> (' + T('수준 ', 'Level ') + HS.level(e.score) + ')' + (e.first === undefined || e.first === e.score ? '' : ' · ' + T('앱 1차 ', 'app’s first mark ') + e.first + '%') + '</p>';
+
+  const autoNote = m => !m.ok ? T('앱: 표현을 찾지 못함', 'App: wording not found') : T('앱: “', 'App found “') + esc(m.found) + T('” 찾음', '”') + (m.soft ? T(' (표현만 본 것이니 꼭 확인)', ' (wording only, please check)') : '');
 
   function exam(type, id, round) {
     const paper = type && HS.paper(type, id, round || '1');
     if (!paper) return examList();
     const first = paper.units[0], en = db.lang === 'en' ? 1 : 0, key = [type, id, round].join('/');
     db.grade = first.grade;
-    if (!sheet || sheet.key !== key || sheet.user !== db.cur) sheet = { key, user: db.cur, mc: {}, ord: {}, wr: {}, ck: {}, done: false, rec: null, warned: false };
+    if (!sheet || sheet.key !== key || sheet.user !== db.cur) sheet = { key, user: db.cur, mc: {}, ord: {}, wr: {}, ck: {}, auto: [], done: false, rec: null, warned: false };
     const qs = paper.mc.map(([u, i, rnd]) => HS.question(u, i, db.lang, rnd));
     const title = [0, 1].map(l => first.course[l] + ' · ' + (type === 'u' ? first.title[l] + ' ' : '') + KIND[type][l] + ' (' + (round[0] === 'r' ? ['랜덤', 'Random'][l] : [round + '회', 'Form ' + round][l]) + ')');
     const full = [qs.length * 2, paper.ordering.reduce((a, o) => a + o.items.length, 0), paper.written.length * 6];
@@ -191,9 +193,9 @@
       qs.map((q, n) => '<div class="pq"><p class="stem">' + (n + 1) + '. ' + esc(q.q) + '</p><div class="opts">' + q.choices.map((c, i) => '<button data-q="' + n + '" data-i="' + i + '" class="' + (sheet.mc[n] === i ? 'sel ' : '') + (sheet.done && i === q.answer ? 'right' : sheet.done && sheet.mc[n] === i ? 'miss' : '') + '"><em>' + 'ABCD'[i] + '</em><span>' + esc(c) + '</span></button>').join('') + '</div>' + (sheet.done ? '<div class="ans">' + (sheet.mc[n] === q.answer ? '⭕ ' : '❌ ') + esc(q.why) + '</div>' : '') + '</div>').join('') +
       '<div class="part">B. ' + T('일어난 순서', 'Chronology') + ' ' + mark(full[1]) + '</div><p class="dir">' + T('먼저 일어난 일부터 1, 2, 3, 4를 고르세요.', 'Number the events from earliest (1) to latest.') + '</p>' +
       paper.ordering.map((o, n) => '<div class="pq ord"><p class="stem">' + (qs.length + n + 1) + '. ' + esc(P(o.unit.title)) + '</p>' + o.items.map((t, k) => '<label><select data-o="' + n + '-' + k + '"><option value="">–</option>' + o.items.map((_, v) => '<option' + (sheet.ord[n + '-' + k] === String(v + 1) ? ' selected' : '') + '>' + (v + 1) + '</option>').join('') + '</select> <span>' + esc(o.unit.timeline[t][1 + en]) + '</span></label>' + (sheet.done ? '<div class="ans">' + (Number(sheet.ord[n + '-' + k]) === o.sorted.indexOf(t) + 1 ? '⭕ ' : '❌ ') + (o.sorted.indexOf(t) + 1) + ' (' + esc(o.unit.timeline[t][0]) + ')</div>' : '')).join('') + '</div>').join('') +
-      '<div class="part">C. ' + T('서술형', 'Written answers') + ' ' + mark(full[2]) + '</div><p class="dir">' + T('근거를 들어 문장으로 쓰세요. 채점 뒤에 기준을 보고 스스로 점수를 매겨요.', 'Answer in sentences with evidence. After submitting, score yourself with the checklist.') + '</p>' +
+      '<div class="part">C. ' + T('서술형', 'Written answers') + ' ' + mark(full[2]) + '</div><p class="dir">' + T('근거를 들어 문장으로 쓰세요. 제출하면 앱이 기준에 맞춰 1차 점수를 매겨요.', 'Answer in sentences with evidence. When you submit, the app gives a first mark using the criteria.') + '</p>' +
       paper.written.map(([u, w], n) => '<div class="pq"><p class="stem">' + (qs.length + paper.ordering.length + n + 1) + '. ' + esc(w[en]) + ' ' + mark(6) + '</p><textarea data-w="' + n + '" rows="6" aria-label="' + T('답', 'Answer') + '">' + esc(sheet.wr[n] || '') + '</textarea>' +
-        (sheet.done ? '<div class="ans"><b>' + T('내 답에 들어 있으면 표시하세요 (각 2점)', 'Tick what your answer includes (2 marks each)') + '</b>' + w[2 + en].split(';').map((pt, k) => '<label class="pt"><input type="checkbox" data-c="' + n + '-' + k + '"' + (sheet.ck[n + '-' + k] ? ' checked' : '') + '><span>' + esc(pt) + '</span></label>').join('') + '<small>' + T('모범 답안', 'Sample answer') + '</small>' + esc(w[4 + en]) + '</div><div data-mark="' + n + '">' + HS.aiButton(en, T('AI에게 채점 받기', 'Get AI marking')) + '</div>' : '') + '</div>').join('') +
+        (sheet.done ? '<div class="ans"><b>' + T('앱 1차 채점 ', 'First mark by the app: ') + sheet.auto[n].filter(m => m.ok).length * 2 + ' / 6</b><small>' + T('앱은 기준마다 필요한 표현이 있는지만 찾아요. 다르게 쓴 답은 놓칠 수 있으니, 틀린 표시는 고치세요 (각 2점).', 'The app only looks for the wording each point needs, so it can miss answers put differently. Correct any tick that is wrong (2 marks each).') + '</small>' + w[2 + en].split(';').map((pt, k) => '<label class="pt"><input type="checkbox" data-c="' + n + '-' + k + '"' + (sheet.ck[n + '-' + k] ? ' checked' : '') + '><span>' + esc(pt) + '<small>' + autoNote(sheet.auto[n][k]) + '</small></span></label>').join('') + '<small>' + T('모범 답안', 'Sample answer') + '</small>' + esc(w[4 + en]) + '</div><div data-mark="' + n + '">' + HS.aiButton(en, T('AI에게 채점 받기', 'Get AI marking')) + '</div>' : '') + '</div>').join('') +
       '<p class="end">— ' + T('끝', 'End') + ' —</p></div><div class="actions">' + (sheet.done ? '<button id="redo">' + T('다시 풀기', 'Start again') + '</button>' : '<p id="warn" class="muted" aria-live="polite"></p><button class="primary wide" id="submit">' + T('제출하고 채점하기', 'Submit and mark') + '</button>') + '</div>';
 
     const score = () => {
@@ -206,7 +208,7 @@
       if (!sheet.done) return;
       const s = score(), lv = HS.level(s.pct);
       sheet.rec.score = s.pct; save();
-      document.getElementById('result').innerHTML = '<table class="lvt"><tr><th>' + T('영역', 'Category') + '</th><th>' + T('점수', 'Marks') + '</th></tr>' + [T('지식·이해 (객관식)', 'Knowledge (multiple choice)'), T('시간 순서', 'Chronology'), T('사고·표현 (서술형, 스스로 채점)', 'Thinking and communication (self-marked)')].map((nm, i) => '<tr><td>' + nm + '</td><td>' + s.got[i] + ' / ' + full[i] + '</td></tr>').join('') + '<tr><td><b>' + T('합계', 'Total') + '</b></td><td><b>' + s.pct + '% · ' + T('수준 ', 'Level ') + lv + '</b></td></tr></table><p class="muted small">' + T('온타리오 기준: 80~100 수준 4, 70~79 수준 3(기준 도달), 60~69 수준 2, 50~59 수준 1, 50 미만 R. 서술형을 아래에서 채점하면 합계가 바뀌어요.', 'Ontario levels: 80-100 L4, 70-79 L3 (provincial standard), 60-69 L2, 50-59 L1, below 50 R. The total updates as you mark the written answers.') + '</p>';
+      document.getElementById('result').innerHTML = '<table class="lvt"><tr><th>' + T('영역', 'Category') + '</th><th>' + T('점수', 'Marks') + '</th></tr>' + [T('지식·이해 (객관식)', 'Knowledge (multiple choice)'), T('시간 순서', 'Chronology'), T('사고·표현 (서술형)', 'Thinking and communication (written)')].map((nm, i) => '<tr><td>' + nm + '</td><td>' + s.got[i] + ' / ' + full[i] + '</td></tr>').join('') + '<tr><td><b>' + T('합계', 'Total') + '</b></td><td><b>' + s.pct + '% · ' + T('수준 ', 'Level ') + lv + '</b></td></tr></table>' + (sheet.rec.first === s.pct ? '' : '<p class="small">' + T('앱 1차 채점은 ' + sheet.rec.first + '%였고, 표시를 고쳐 ' + s.pct + '%가 됐어요.', 'The app first gave ' + sheet.rec.first + '%; after changes to the ticks it is ' + s.pct + '%.') + '</p>') + '<p class="muted small">' + T('온타리오 기준: 80~100 수준 4, 70~79 수준 3(기준 도달), 60~69 수준 2, 50~59 수준 1, 50 미만 R. 서술형은 앱의 1차 점수이고, 아래에서 표시를 고치면 합계가 바뀌어요.', 'Ontario levels: 80-100 L4, 70-79 L3 (provincial standard), 60-69 L2, 50-59 L1, below 50 R. Written answers use the app’s first mark; the total updates if you change the ticks.') + '</p>';
     };
     result();
     app.querySelector('#print').onclick = () => window.print();
@@ -220,7 +222,7 @@
     app.querySelectorAll('[data-c]').forEach(el => el.onchange = () => { sheet.ck[el.dataset.c] = el.checked; result(); });
     app.querySelectorAll('[data-mark]').forEach(el => {
       const n = el.dataset.mark, [u, w] = paper.written[n];
-      HS.aiBind(el, en, () => sheet.wr[n] || '', mine => HS.markPrompt(u, w, mine, en), T('성취 수준을 읽고, "내용 확인" 결과대로 위의 기준에 표시하세요.', 'Read your levels, then tick the criteria above to match the checklist result.'));
+      HS.aiBind(el, en, () => sheet.wr[n] || '', mine => HS.markPrompt(u, w, mine, en), T('성취 수준을 읽고, "내용 확인" 결과가 앱의 1차 채점과 다르면 위의 표시를 고치세요.', 'Read your levels. If the checklist result differs from the app’s first mark, correct the ticks above.'));
     });
     if (sheet.done) app.querySelector('#redo').onclick = () => { sheet = null; exam(type, id, round); window.scrollTo(0, 0); };
     else app.querySelector('#submit').onclick = () => {
@@ -228,7 +230,9 @@
       if (blank && !sheet.warned) { sheet.warned = true; app.querySelector('#warn').textContent = T('아직 안 푼 객관식이 ' + blank + '개 있어요. 그래도 내려면 한 번 더 누르세요.', blank + ' multiple choice questions are blank. Press again to submit anyway.'); return; }
       qs.forEach((q, n) => { const k = q.unit + ':' + q.i; if (sheet.mc[n] === q.answer) delete me().wrong[k]; else me().wrong[k] = true; });
       sheet.done = true;
-      sheet.rec = { grade: first.grade, name: title, score: 0, date: today() };
+      sheet.auto = paper.written.map(([u, w], n) => HS.firstMark(u, u.written.indexOf(w), sheet.wr[n]));
+      sheet.auto.forEach((list, n) => list.forEach((m, k) => { sheet.ck[n + '-' + k] = m.ok; }));
+      sheet.rec = { grade: first.grade, name: title, score: 0, first: score().pct, date: today() };
       me().exams.push(sheet.rec);
       gain(Math.round(score().pct / 2));
       exam(type, id, round);

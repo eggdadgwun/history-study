@@ -235,3 +235,4 @@ p.big{font-size:1.12em;font-weight:800}
 .ai{margin:12px 0 0;font-family:system-ui,"Malgun Gothic",sans-serif}.ai .btn{display:inline-block}.ai small{display:block;color:var(--muted);margin-top:8px;line-height:1.6}
 .ai [data-aimsg]:not(:empty){background:var(--good);color:var(--ink);border-radius:12px;padding:8px 12px;margin-top:8px}
 @media print{.ai{display:none!important}}
+.paper .ans .pt small,.paper .ans b+small{display:block;color:var(--muted);line-height:1.5}
