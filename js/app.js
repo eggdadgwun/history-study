@@ -220,7 +220,7 @@
     app.querySelectorAll('[data-c]').forEach(el => el.onchange = () => { sheet.ck[el.dataset.c] = el.checked; result(); });
     app.querySelectorAll('[data-mark]').forEach(el => {
       const n = el.dataset.mark, [u, w] = paper.written[n];
-      HS.aiBind(el, en, () => sheet.wr[n] || '', mine => HS.markPrompt(u, w, mine, en), T('결과를 보고 위의 기준에 표시하세요.', 'Then tick the criteria above using the result.'));
+      HS.aiBind(el, en, () => sheet.wr[n] || '', mine => HS.markPrompt(u, w, mine, en), T('성취 수준을 읽고, "내용 확인" 결과대로 위의 기준에 표시하세요.', 'Read your levels, then tick the criteria above to match the checklist result.'));
     });
     if (sheet.done) app.querySelector('#redo').onclick = () => { sheet = null; exam(type, id, round); window.scrollTo(0, 0); };
     else app.querySelector('#submit').onclick = () => {

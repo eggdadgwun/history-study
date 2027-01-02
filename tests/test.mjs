@@ -34,6 +34,7 @@ for (const u of units) {
       const text = markPrompt(u, w, '내 답 <b>&', en);
       for (const s of [w[en], ...w[2 + en].split(';').map(p => p.trim()), w[4 + en], '내 답 <b>&']) assert.ok(text.includes(s), u.id + ' AI 채점 글: ' + s);
       assert.ok(!/undefined|NaN/.test(text), u.id + ' AI 채점 글');
+      for (const s of en ? ['Knowledge and Understanding:', 'Thinking:', 'Communication:', 'Application:', 'Level 4:', 'Level 1:', 'R:'] : ['지식·이해(', '사고(', '의사소통(', '적용(', '수준 4:', '수준 1:', 'R:']) assert.ok(text.includes(s), u.id + ' 성취 기준: ' + s);
     }
     const text = thinkPrompt(u, '내 생각', en);
     assert.ok(text.includes(u.think[en]) && text.includes('내 생각') && !/undefined|NaN/.test(text), u.id + ' AI 의견 글');
