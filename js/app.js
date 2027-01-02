@@ -198,14 +198,14 @@
     const title = [0, 1].map(l => first.course[l] + ' · ' + (type === 'u' ? first.title[l] + ' ' : '') + KIND[type][l] + ' (' + (round[0] === 'r' ? ['랜덤', 'Random'][l] : [round + '회', 'Form ' + round][l]) + ')');
     const full = [qs.length * 2, paper.ordering.reduce((a, o) => a + o.items.length, 0), paper.written.length * 6];
     const mark = n => '<span class="mk">[' + n + T('점', ' marks') + ']</span>';
-    /* 서술형 하나의 채점 칸: 앱 1차 채점, (키가 있으면) AI 채점, (켰으면) 붙여넣기 */
+    /* 서술형 하나의 채점 칸: 앱 1차 채점, (키가 있으면) AI 채점, (끄지 않았으면) 붙여넣기 */
     const marking = n => {
       const w = paper.written[n][1], ai = sheet.ai[n], got = ai && ai.data, set = HS.marking.get();
       return '<div class="ans"><b>' + T('앱 1차 채점 ', 'First mark by the app: ') + sheet.auto[n].filter(m => m.ok).length * 2 + ' / 6' + (got ? ' · ' + T('AI 채점 ', 'AI mark: ') + got.points.filter(p => p.met).length * 2 + ' / 6' : '') + '</b><small>' +
         (got ? T('표시는 AI 채점대로 바꿨어요. 틀린 표시는 고치세요 (각 2점).', 'The ticks now follow the AI mark. Correct any that are wrong (2 marks each).') : T('앱은 기준마다 필요한 표현이 있는지만 찾아요. 다르게 쓴 답은 놓칠 수 있으니, 틀린 표시는 고치세요 (각 2점).', 'The app only looks for the wording each point needs, so it can miss answers put differently. Correct any tick that is wrong (2 marks each).')) + '</small>' +
         w[2 + en].split(';').map((pt, k) => '<label class="pt"><input type="checkbox" data-c="' + n + '-' + k + '"' + (sheet.ck[n + '-' + k] ? ' checked' : '') + '><span>' + esc(pt) + '<small>' + autoNote(sheet.auto[n][k]) + (got ? '<br>AI: ' + (got.points[k].met ? '✔ ' : '✘ ') + esc(got.points[k].reason) : '') + '</small></span></label>').join('') +
         '<small>' + T('모범 답안', 'Sample answer') + '</small>' + esc(w[4 + en]) + '</div>' + (set.key || ai ? aiBox(n, ai) : '') +
-        (set.paste ? '<div data-paste>' + HS.aiButton(en, T('Gemini에 붙여넣어 채점 받기', 'Get marks by pasting into Gemini')) + '</div>' : '');
+        (set.paste ? '<div data-paste>' + (!got && (sheet.wr[n] || '').trim() && sheet.auto[n].some(m => !m.ok || m.soft) ? '<p class="small">' + T('앱이 확신하기 어려운 기준이 있어요. 점수가 맞는지 Gemini로 한 번 더 확인해 보세요.', 'The app is unsure about some points. Use Gemini to double-check this mark.') + '</p>' : '') + HS.aiButton(en, T('Gemini에 붙여넣어 채점 받기', 'Get marks by pasting into Gemini')) + '</div>' : '');
     };
     const AREA = [T('지식·이해', 'Knowledge and understanding'), T('사고', 'Thinking'), T('의사소통', 'Communication'), T('적용', 'Application')];
     const lvl = v => v === 'not_assessed' ? T('평가하지 않음', 'Not assessed') : T('수준 ', 'Level ') + v;

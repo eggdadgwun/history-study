@@ -1,4 +1,4 @@
-/* AI 에게 보낼 채점 부탁 글과, 그 글을 복사해 브라우저의 Gemini 에 붙여넣는 버튼. 버튼은 마이페이지에서 켰을 때만 나온다. 앱 안에서 바로 채점하는 것은 claude.js */
+/* AI 에게 보낼 채점 부탁 글과, 그 글을 복사해 브라우저의 Gemini 에 붙여넣는 버튼. 버튼은 마이페이지에서 끌 수 있다. 앱 안에서 바로 채점하는 것은 claude.js */
 (function (G) {
   'use strict';
   const HS = G.HS, URL = 'https://gemini.google.com/app';

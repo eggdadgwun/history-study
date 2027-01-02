@@ -4,7 +4,8 @@
 (function (G) {
   'use strict';
   const HS = G.HS, KEY = 'historystudy.marking', API = 'https://api.anthropic.com/v1/', MODEL = 'claude-opus-5-6';
-  const blank = () => ({ key: '', paste: false });
+  /* 처음 설정: 앱 채점과 붙여넣기는 켜짐, AI 채점은 키를 넣어야 켜짐 */
+  const blank = () => ({ key: '', paste: true });
   let memo = null;
   const config = HS.marking = {
     get: () => { if (!memo) { try { memo = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY))); } catch (e) { memo = blank(); } } return memo; },
