@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { tune, fresh } from './answers.mjs';
 
 const root = new URL('../', import.meta.url);
 const html = readFileSync(new URL('index.html', root), 'utf8');
@@ -8,7 +9,7 @@ for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) {
   new Function(code); // 문법 검사
   if (!/js\/(version|app|update)\.js/.test(src)) (0, eval)(code);
 }
-const { units, question, paper, pics, picture, images, lesson, summary, maps, mindmap, markPrompt, thinkPrompt } = globalThis.HS;
+const { units, question, paper, pics, picture, images, lesson, summary, maps, mindmap, markPrompt, thinkPrompt, markRules, firstMark } = globalThis.HS;
 assert.equal(units.length, 28);
 assert.deepEqual([...new Set(units.map(u => u.grade))].sort((a, b) => a - b), [7, 8, 10, 11, 12]);
 assert.equal(new Set(units.map(u => u.id)).size, units.length, '단원 id 중복');
@@ -76,5 +77,29 @@ for (const u of units) {
     }
   });
 }
+/* 앱 안 AI 채점: 저장소에 키가 없어야 하고, 연결은 Anthropic API 로만 */
+for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) assert.ok(!/sk-ant-[a-z]+\d+-\w/.test(readFileSync(new URL(src, root), 'utf8')), src + ' 에 API 키');
+assert.match(html, /connect-src 'self' https:\/\/raw\.githubusercontent\.com\/eggdadgwun\/history-study\/ https:\/\/api\.anthropic\.com\/v1\/"/);
+for (const en of [0, 1]) assert.ok(['knowledge', 'overall', 'point1', 'improve'].every(k => markPrompt(units[0], units[0].written[0], 'x', en, true).includes(k)), 'AI 채점 칸');
+
+/* 서술형 1차 채점 */
+assert.equal(Object.keys(markRules).length, units.length * 2, '채점 규칙 수');
+let sampleHit = 0;
+for (const u of units) u.written.forEach((w, i) => {
+  assert.equal(markRules[u.id + '.' + i]?.length, 3, u.id + ' 채점 규칙');
+  for (const text of ['', '   ', w[0], w[1]]) assert.ok(firstMark(u, i, text).every(m => !m.ok), u.id + ' 빈 답이나 문제를 베낀 답에 점수: ' + text);
+  for (const text of [w[4], w[5]]) sampleHit += firstMark(u, i, text).filter(m => m.ok).length;
+});
+assert.ok(sampleHit / (units.length * 12) >= 0.97, '모범 답안 채점 ' + sampleHit);
+const agree = set => {
+  let same = 0, wrongly = 0;
+  for (const [k, text, want] of set) {
+    const [id, i] = k.split('.');
+    firstMark(units.find(u => u.id === id), Number(i), text).forEach((m, j) => { if (m.ok === (want[j] === '1')) same++; else if (m.ok) wrongly++; });
+  }
+  return { same: same / (set.length * 3), wrongly: wrongly / (set.length * 3) };
+};
+const a = agree(tune), b = agree(fresh);
+assert.ok(a.same >= 0.95 && b.same >= 0.78 && a.wrongly <= 0.05 && b.wrongly <= 0.05, '1차 채점 정확도 ' + JSON.stringify([a, b]));
 for (const [k, m] of Object.entries(images)) assert.ok(/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(m.src) && !m.src.includes('utm_') && m.by && m.lic && m.page, '그림 출처 ' + k);
 console.log('OK: ' + units.length + ' units, ' + units.length * 3 + ' stories, ' + units.length * 10 + ' quiz questions, ' + units.length * 2 + ' written');
